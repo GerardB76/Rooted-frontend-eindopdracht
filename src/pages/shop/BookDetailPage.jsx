@@ -1,12 +1,13 @@
-import {Link, useParams} from 'react-router-dom';
+import {Link, useOutletContext, useParams} from 'react-router-dom';
 import Button from '../../components/button/Button.jsx';
 import {articles} from '../../data/articles.js';
-import {bookPriceDate, books} from '../../data/books.js';
+import {bookPriceDate} from '../../data/books.js';
 import BookCover from './BookCover.jsx';
 import './Shop.css';
 
 function BookDetailPage() {
     const {bookId} = useParams();
+    const {books} = useOutletContext();
     const book = books.find((item) => item.id === bookId);
 
     if (!book) {

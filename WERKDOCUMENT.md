@@ -1,14 +1,18 @@
 # Wegwijzer en voortgang
 
-Bijgewerkt: 23 november 2026.
+Bijgewerkt: 1 december 2026.
 
 ## Huidige fase
 
-Sessie 012 is afgerond op 23 november 2026. GitHub-inrichting gereed: PR #1 samengevoegd; lokale main en origin/main gelijk op 2782036. Vier documentatiebestanden bevatten nog niet gecommitte voortgang; ontwerp/ is onbijgehouden en de stash blijft als reserve. Geen React-code of dependencies aangemaakt. De poging codex/react-basis te maken mislukte op schrijfrechten; actieve branch blijft main.
+Rooted zit in de bouwfase. De React-site heeft een homepage met citaten, diensten en een tijdelijke tarievenmelding, een blog met vier artikelen, een shop met drie boekdetails, een inlogformulier met NOVI-controle en een oefenformulier voor Registreren. Blog leest de artikelen uit lokale bestanden. Contact blijft volgens afspraak inactief.
 
-Gerard wil de administratie voortaan door Codex laten afhandelen en overgaan op programmeren. Op zijn verzoek eerst gestopt en overdracht naar een nieuwe chat voorbereid. Daar beginnen we met de bestaande goedgekeurde homepage als eerste React-bouwstap. Geef eenvoudige uitleg bij betekenisvolle codewijzigingen, maar laat routine-Git geen reeks losse gebruikershandelingen worden.
+Het laatste Git-tussenpunt `ec2a676` staat op werkbranch `codex/react-basis`. De bouwvoortgang van sessie 018 is opgeslagen in de lokale projectbestanden. `npm run build` is op 1 december geslaagd. De uitgevoerde browser- en API-controles staan in het sessielogboek en in `docs/api-controles.md`.
 
-Ontwerpbronnen: ontwerp/schermontwerpen/homepage-versie-1.0.html, ontwerp/figma/design-guideline.md en docs/functioneel-ontwerp-voorstel.md. Figma-homepage 1:125 gecontroleerd; oorspronkelijke HTML blijft bron. Node 24.22.3 en npm 11.19.1 aanwezig. Registratie, favorietenafscherming en PDF-beveiliging blijven open API-vragen. De laatste sessie bevat de volledige overdracht.
+De bestaande Shop haalt in de lokale ontwikkelversie met Axios 1.21.1 de boektitels, auteurs en korte omschrijvingen op via `GET /api/books`. De drie gekozen boeken zijn op 1 december in een echt NOVI-antwoord met status 200 en in de lokale Shop gezien. De boekdetailpagina’s delen dezelfde lijst en bewaren hun bestaande webadressen. Het startbestand staat in `api/rooted-startconfig.json`. De Shop toont opgeslagen boekinformatie als de koppeling geen bruikbare gegevens levert.
+
+Het Rooted-inlogformulier stuurt geldige invoer in de ontwikkelversie naar `POST /api/login`. Na een geslaagde inlog opent Mijn account en toont het menu die bestemming. React Context deelt de inlogstatus tijdens het navigeren. De sessie eindigt na een uur, bij verversen of via Uitloggen. Op 1 december zijn de inlog en uitlog in de browser bevestigd met Lezer 1 en de echte NOVI API. Gerard bevestigde daarna dat inloggen bij hem werkt.
+
+Sessie 018 is afgerond op 1 december. Volgende bouwstap: de inlogroute vanaf een boekdetail aansluiten, zodat iemand na inloggen terugkeert naar hetzelfde boek. Favorieten opslaan volgt zodra de afscherming per gebruiker bij NOVI is bevestigd. Ook de tarievenroute, PDF-beveiliging en bezoekersregistratie staan nog open. Voor Blog volgen zoeken, themafilter en meer resultaten tonen.
 
 ## Waar staat wat?
 
@@ -44,6 +48,7 @@ Projectmap/
 │   ├── lesstof/           Drie lesdocumenten; oefenopdrachten/ bevat het Word-linkoverzicht
 │   └── docentfeedback/    Goedkeuring en feedback, nog toe te voegen
 ├── docs/                 Projecteisen, plan, lesstof-index en logboeken
+├── src/                  React-pagina’s, onderdelen en lokale inhoud
 ├── ontwerp/
 │   ├── inspiratie/        Voorbeelden met bronverwijzingen
 │   ├── Logo/              Aangeleverde originele logovarianten
@@ -52,7 +57,7 @@ Projectmap/
 └── oplevering/            Definitieve inleverbestanden, later samenstellen
 ```
 
-De lege mappen zijn alvast aangemaakt. De React-broncode komt later in deze projectmap, zodat README.md in de hoofdmap van het React-project staat. Git is nog niet ingericht; .gitignore is voorbereid om onder andere lesmateriaal en lokale instellingen buiten toekomstige commits te houden.
+De React-broncode staat in `src/` en de README in de hoofdmap. Git is ingericht. `.gitignore` houdt onder andere lesmateriaal en lokale instellingen buiten de commits. De losse ontwerpmap wordt lokaal bewaard.
 
 ## Afgerond in de voorbereiding
 
@@ -69,9 +74,9 @@ De lege mappen zijn alvast aangemaakt. De React-broncode komt later in deze proj
 
 Codex werkt na een betekenisvolle werkstap de lopende sessie bij. Zeg bij het stoppen bijvoorbeeld: 'Sluit de sessie af en werk de voortgang bij.' Dan worden relevante documenten bijgewerkt en de volgende stap vastgelegd voordat het afsluitende antwoord volgt. Alleen de app sluiten activeert geen gegarandeerde update.
 
-Bij de volgende sessie beginnen we met dit werkdocument en de laatste vermelding in het sessielogboek. Het werkdocument bevat de actuele stand; het sessielogboek bewaart de geschiedenis. Sessie 012 is afgerond op 23 november 2026. De volgende sessie richt zich op de React-basis en de ontworpen homepage; GitHub is ingericht. De open API-vragen blijven apart bewaard.
+Bij een nieuwe sessie beginnen we met dit werkdocument en de laatste vermelding in het sessielogboek. De API-vragen en eerdere controles staan in [de API-controles](docs/api-controles.md).
 
-## Open vragen en eerstvolgende stappen
+## Aandachtspunten uit de voorbereiding
 
 1. Bespreek het paginaoverzicht vanaf de homepage en baken functies en toegang af. De homepageonderdelen zijn aangeleverd; teksten en dienstnamen zijn nog voorbeelden. Werk daarna de vier kernfunctionaliteiten en overige onderdelen van het goedgekeurde idee uit.
 2. Inspiratievoorbeelden en logo zijn ontvangen. Gebruik docs/website-uitgangspunten.md bij het paginaoverzicht; bespreek vooral diensten, de werking van Contact, de naam Shop/Boeken en de ingelogde omgeving.

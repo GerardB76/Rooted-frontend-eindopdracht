@@ -10,7 +10,7 @@ Rooted is een webapplicatie in ontwikkeling over systemisch werk. De homepage in
 
 ## Projectidee
 
-De vier uitgewerkte kernfunctionaliteiten zijn registratie/inloggen, blogs vinden en lezen, boeken bekijken en favoriete boeken beheren. Tarieven downloaden blijft een aanvullende functie. De basis gebruikt JavaScript, React en Vite met eigen CSS. React Router regelt Home, Blog en Shop, met een eigen webadres voor elk artikel en boek. Inloggen en Registreren zijn beschikbaar als oefenformulieren met lokale invoercontrole. React Context en de NOVI Dynamic API volgen later.
+De vier uitgewerkte kernfunctionaliteiten zijn registratie/inloggen, blogs vinden en lezen, boeken bekijken en favoriete boeken beheren. Tarieven downloaden blijft een aanvullende functie. De basis gebruikt JavaScript, React en Vite met eigen CSS. React Router regelt Home, Blog en Shop, met een eigen webadres voor elk artikel en boek. De lokale ontwikkelversie haalt boeken op en controleert inloggegevens bij NOVI via Axios. Na succesvolle inlog opent Mijn account en deelt React Context de inlogstatus met het hoofdmenu. Registreren gebruikt lokale invoercontrole.
 
 ## Wegwijzer
 
@@ -39,7 +39,15 @@ Start daarna de lokale ontwikkelserver:
 npm run dev
 ```
 
-Open het lokale adres dat de terminal toont. Stop de server met Ctrl+C. Je hoeft voor deze startpagina nog geen API-configuratie aan te maken.
+Open het lokale adres dat de terminal toont. Stop de server met Ctrl+C.
+
+### NOVI gebruiken in de ontwikkelversie
+
+1. Maak een kopie van `.env.example` met de naam `.env.local` als dat bestand nog ontbreekt. Vul achter `NOVI_PROJECT_ID=` jouw NOVI-project-ID in. Git houdt `.env.local` lokaal.
+2. Laat NOVI de drie gekozen boeken in `api/rooted-startconfig.json` gebruiken. Werk de drie records van de bestaande `books`-collectie bij via Swagger, of gebruik het bestand om je oefenproject opnieuw te vullen wanneer dat leeg is. Zie de [API-uitleg](api/LEESMIJ.md).
+3. Herstart `npm run dev` na het invullen van het project-ID en open **Shop**. De lokale ontwikkelserver geeft het boekverzoek door aan NOVI en voegt het project-ID toe. De site kan ook starten met de opgeslagen boekinformatie zolang de koppeling nog niet is ingevuld.
+
+Met dezelfde NOVI-instelling kun je het [oefenaccount Lezer 1](api/LEESMIJ.md#oefenaccounts) uitproberen op **Inloggen**. Kies **Inloggen** nadat je de twee velden hebt ingevuld. Na een geslaagde inlog opent **Mijn account**. Je blijft ingelogd tijdens het navigeren binnen Rooted. Bij verversen van de pagina of na een uur log je opnieuw in.
 
 Bij de eerste installatie trad hier een certificaatfout op. Met de vertrouwde Windows-certificaten lukte de installatie wel. Krijg je dezelfde fout, probeer dan met Node 24 in PowerShell:
 

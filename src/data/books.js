@@ -3,6 +3,7 @@ export const bookPriceDate = '24 november 2026';
 export const books = [
     {
         id: 'de-kracht-van-het-nu',
+        noviId: 1,
         title: 'De kracht van het Nu',
         author: 'Eckhart Tolle',
         subtitle: 'Gids voor een bewust en gelukkig leven',
@@ -30,6 +31,7 @@ export const books = [
     },
     {
         id: 'geweldloze-communicatie',
+        noviId: 2,
         title: 'Geweldloze communicatie',
         author: 'Marshall B. Rosenberg',
         subtitle: 'Ontwapenend, doeltreffend en verbindend',
@@ -56,6 +58,7 @@ export const books = [
     },
     {
         id: 'vonken-van-verlangen',
+        noviId: 3,
         title: 'Vonken van verlangen',
         author: 'Wibe Veenbaas en Joke Goudswaard',
         subtitle: 'Systemisch werk, perspectief en praktijk',

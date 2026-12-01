@@ -1,10 +1,14 @@
-import {useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import Button from '../../components/button/Button.jsx';
 
-function AccountForm({fields, submitLabel, message}) {
+function AccountForm({fields, submitLabel, message, onValidSubmit}) {
     const [values, setValues] = useState({});
     const [errors, setErrors] = useState({});
     const [feedback, setFeedback] = useState('');
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const activeRequest = useRef(null);
+
+    useEffect(() => () => activeRequest.current?.abort(), []);
 
     function handleChange(event) {
         const {name, value} = event.target;
@@ -13,8 +17,10 @@ function AccountForm({fields, submitLabel, message}) {
         setFeedback('');
     }
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
+        if (isSubmitting) return;
+
         const form = event.currentTarget;
         const fieldErrors = {};
 
@@ -43,8 +49,27 @@ function AccountForm({fields, submitLabel, message}) {
             return;
         }
 
-        setValues({});
-        setFeedback(message);
+        if (!onValidSubmit) {
+            setValues({});
+            setFeedback(message);
+            return;
+        }
+
+        const controller = new AbortController();
+        activeRequest.current = controller;
+        setIsSubmitting(true);
+        setFeedback('Bezig met inloggen…');
+
+        try {
+            const result = await onValidSubmit(values, controller.signal);
+            if (!controller.signal.aborted && !result.ok) {
+                setValues({email: values.email});
+                setFeedback(result.message);
+            }
+        } finally {
+            activeRequest.current = null;
+            if (!controller.signal.aborted) setIsSubmitting(false);
+        }
     }
 
     return (
@@ -61,6 +86,7 @@ function AccountForm({fields, submitLabel, message}) {
                         placeholder={field.placeholder}
                         value={values[field.name] ?? ''}
                         onChange={handleChange}
+                        readOnly={isSubmitting}
                         required
                         aria-invalid={errors[field.name] ? true : undefined}
                         aria-describedby={errors[field.name] ? `${field.name}-error` : undefined}
@@ -69,7 +95,7 @@ function AccountForm({fields, submitLabel, message}) {
                 </div>
             ))}
             <div>
-                <Button type="submit">{submitLabel}</Button>
+                <Button type="submit" disabled={isSubmitting}>{submitLabel}</Button>
                 <p className="account-feedback" role="status">{feedback}</p>
             </div>
         </form>

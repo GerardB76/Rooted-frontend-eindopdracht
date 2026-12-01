@@ -1175,3 +1175,81 @@ Gewijzigd: AccountPage.jsx, AccountForm.jsx, Account.css, App.jsx, Header.jsx, R
 ### Voortgang vastleggen voor GitHub — 25 november 2026
 
 Gerard vraagt de gebouwde voortgang naar GitHub te sturen. Geselecteerd voor het tussenpunt op codex/react-basis: de overige homepage-onderdelen, Blog en artikelpagina’s, Shop en boekdetails, de inlog- en registratieformulieren, de benodigde code, afbeeldingen en pakketten, en de bijbehorende projectnotities. Lokale ontwerpen en lesbestanden staan buiten deze selectie. De build slaagt. De gerichte controle van de te delen werkbestanden levert geen herkenbare sleutel-, token- of persoonlijke e-mailpatronen op. Behandeld: commit als lokaal tussenpunt en push als upload naar de werkbranch. Sessie 017 loopt. Volgende bouwstap blijft de NOVI-inlog.
+
+## Sessie 018 — 1 december 2026 — afgerond
+
+- Doel en uitgevoerd werk. Bij hervatting de stand van Rooted en de eerstvolgende stap vastgesteld aan de hand van de projectnotities, de code en Git.
+- Gewijzigde bestanden. De actuele fase in `WERKDOCUMENT.md` bijgewerkt en de statusvraag en het verzoek om opnieuw te proberen in `docs/ai-logboek.md` opgenomen. Deze sessie toegevoegd aan `docs/sessielogboek.md`.
+- Besluiten en leeronderwerpen. De geplande bouwvolgorde blijft gelden. In de status onderscheid gemaakt tussen een oefenformulier en echte inlog, en tussen een geslaagde build en een browsercontrole.
+- Uitgevoerde controles. Webadressen en de bestanden voor Home, Blog, Shop en accountformulieren teruggelezen. `npm run build` is geslaagd. Voor de documentatie-update waren er geen wijzigingen in door Git gevolgde bestanden. `codex/react-basis` en de lokaal bekende `origin/codex/react-basis` stonden beide op `ec2a676`; de werkbranch bevat twee commits boven `origin/main`. Geen nieuwe browser- of API-test uitgevoerd.
+- Open punten en volgende stap. Het inlogformulier koppelen aan de NOVI API via Axios en de inlogstatus delen via React Context. Bezoekersregistratie, afscherming van favorieten en bescherming van het tarievenbestand vragen nog apart uitzoekwerk.
+
+### Axios geïnstalleerd
+
+- Doel en uitgevoerd werk. Op verzoek Axios toegevoegd met `npm install axios --save-exact`. De lespassage over installatie en verzoekmethoden en de officiële Axios-documentatie over instellingen geraadpleegd. De eerste installatie strandde op certificaatcontrole. De installatie is daarna geslaagd met de vertrouwde Windows-certificaten. De instelling gold alleen voor het installatieproces.
+- Gewijzigde bestanden. `package.json` en `package-lock.json` leggen Axios 1.21.1 vast. Het werkdocument, de lesstof-index en beide logboeken geven de nieuwe stand weer.
+- Besluiten en leeronderwerpen. De exacte versie volgt de bestaande pakketafspraak. Besproken wat npm registreert en hoe een basisadres, verzoekheaders en een maximale wachttijd werken. De NOVI-instellingen volgen bij het aansluiten van het formulier.
+- Uitgevoerde controles. `npm ls axios --depth=0` bevestigt 1.21.1. Een lokale JavaScript-controle zag dat Axios het fictieve basisadres en `/api/login` combineert en de voorbeeldwachttijd bewaart. `npm run build` slaagt. Er is geen verzoek naar NOVI gedaan.
+- Open punten en volgende stap. De gedeelde instellingen voor NOVI toevoegen, het inlogverzoek aansluiten en de inlogstatus delen via React Context.
+
+### Eerste gegevensverzoek bekijken
+
+- Doel en uitgevoerd werk. Een lokale React-oefenpagina op `/oefening/novi` gemaakt. De knop haalt boek 1 op met `axios.get`. De pagina toont de statuscode en `response.data` als ingesprongen JSON, ook bij een foutstatus van de API.
+- Gewijzigde bestanden. `src/App.jsx`, `src/pages/novi-exercise/NoviExercisePage.jsx`, de bijbehorende CSS, het werkdocument en beide logboeken.
+- Besluiten en leeronderwerpen. Eén bestaand openbaar boekverzoek gebruikt omdat dat een klein antwoord geeft. Het project-ID gaat als header in het verzoek en wordt niet in de code of lokale opslag bewaard. De oefening staat alleen in de ontwikkelversie. Behandeld: `GET`, projectheader, statuscode, antwoordgegevens en JSON.
+- Uitgevoerde controles. De bestaande ontwikkelserver op localhost:5173 serveert de oefening. Een browsertest op 390 pixels bevestigde invoercontrole, één `GET` per klik, de projectheader, weergave van nagebootste antwoorden met status 200 en 403 en feedback bij netwerkuitval. `npm run build` slaagt en de oefening zit niet in het productiepakket. Geen echt verzoek naar NOVI uitgevoerd omdat het project-ID niet lokaal was ingesteld.
+- Open punten en volgende stap. Met Gerards eigen project-ID het echte antwoord op de oefenpagina bekijken. Daarna het inlogverzoek aansluiten.
+
+### NOVI-boeken in de bestaande Shop
+
+- Doel en uitgevoerd werk. Op verzoek de oefenpagina verwijderd en het boekverzoek aangesloten op de gewone Shop en boekdetails. Eén gedeelde lijst levert de titel, auteur en korte omschrijving uit NOVI. Bestaande detailteksten, prijzen en webadressen behouden. De drie gekozen boeken in het lokale NOVI-startbestand gezet met behoud van hun numerieke recordnummers.
+- Gewijzigde bestanden. `src/App.jsx`, `src/data/books.js`, de drie Shop-paginabestanden, `vite.config.js`, `.env.example`, het genegeerde lokale `.env.local`, `api/rooted-startconfig.json`, API-uitleg, README, werkdocument en beide logboeken. De bestanden van de oefenpagina zijn verwijderd.
+- Besluiten en leeronderwerpen. De lokale Vite-server geeft één leesverzoek door en voegt het project-ID toe buiten de browser. De webadressen en de NOVI-nummers worden aan elkaar gekoppeld via de bestaande boekgegevens. De opgeslagen boeken zijn beschikbaar bij een ontbrekende instelling, ontbrekende records of een API-fout. De gewone productiebuild gebruikt vooralsnog de opgeslagen gegevens.
+- Uitgevoerde controles. Lokale browsercontrole op 390 pixels met een nagebootste NOVI-server inclusief de doorgifte via Vite. De opgehaalde titel verscheen op overzicht en detail. Eén `GET` ging door bij het openen van de Shop en de doorklik naar het detail hergebruikte de lijst. De projectheader kwam bij de nagebootste server aan en ontbrak in het browserverzoek. Terugval bij oude voorbeeldrecords en een API-fout, verwijderde oefenroute en de bouwcontrole gecontroleerd.
+- Open punten en volgende stap. Het echte project-ID lokaal invullen, de NOVI-boekrecords bijwerken of een leeg oefenproject vullen, en de Shop met NOVI controleren. Daarna volgt het inlogverzoek. De gepubliceerde site heeft later een eigen plek nodig die API-verzoeken kan doorgeven.
+
+### NOVI-startconfiguratie vereenvoudigd
+
+- Doel en uitgevoerd werk. Uit `api/rooted-startconfig.json` vijf ongebruikte optionele velden verwijderd: drie afbeeldingsvelden, een workshopprijs en de bestandslink voor het tarievenoverzicht. De zes collecties, drie gekozen boeken, oefenaccounts, verplichte velden en bestaande toegangsrechten behouden.
+- Gewijzigde bestanden. `api/rooted-startconfig.json`, `api/LEESMIJ.md`, het werkdocument en beide logboeken.
+- Besluiten en leeronderwerpen. Het bestaande uploadformaat behouden en alleen velden definiëren die de huidige startgegevens gebruiken. Een collectie, zoals boeken, bestaat uit records met veldwaarden en een eigen nummer. Favorieten verwijzen naar bestaande boek- en gebruikersnummers.
+- Uitgevoerde controles. Het JSON-bestand ingelezen. Voor 22 records en drie oefenaccounts de verplichte velden, gegevenstypen, grenzen, unieke nummers en verwijzingen gecontroleerd. De rechten en de overige gegevens vergeleken met de eerdere versie en de drie boeken vergeleken met de Shop. De aangepaste configuratie is nog niet door NOVI gevalideerd.
+- Open punten en volgende stap. Uploaden wanneer het oefenproject opnieuw gevuld mag worden, daarna `GET /api/books` in Swagger of de gewone Shop controleren.
+
+### Echte NOVI-boeken in de Shop gecontroleerd
+
+- Doel en uitgevoerd werk. Nadat Gerard meldde dat de instellingen goed stonden, het echte boekenverzoek via de lokale ontwikkelserver en in de browser gecontroleerd.
+- Gewijzigde bestanden. Werkdocument, API-controles en beide logboeken bijgewerkt.
+- Besluiten en leeronderwerpen. De Shop-koppeling is lokaal bevestigd. Het volgende verzoek wordt `POST /api/login`, waarbij NOVI inloggegevens controleert en Rooted daarna de inlogstatus kan bijhouden.
+- Uitgevoerde controles. Status 200 en drie gekozen boeken uit NOVI ontvangen. In de browser alle drie de titels en de link naar Vonken van verlangen gecontroleerd. De controle gebruikte het project-ID uit de lokale instelling zonder de waarde te tonen. Geen API-gegevens gewijzigd.
+- Open punten en volgende stap. Het bestaande inlogformulier aan NOVI koppelen en met een oefenaccount een geslaagde en een ongeldige inlogpoging testen. Daarna de inlogstatus delen via React Context.
+
+### Inloggen met proefaccount Lezer 1 getest
+
+- Doel en uitgevoerd werk. Het oefenaccount Lezer 1 uit de startconfiguratie opgezocht en één rechtstreekse inlogpoging naar NOVI gedaan.
+- Gewijzigde bestanden. Werkdocument, API-controles en beide logboeken bijgewerkt.
+- Besluiten en leeronderwerpen. Het gekozen account heeft de gewone gebruikersrol. Het resultaat van een inlogverzoek bestaat onder meer uit gebruikersinformatie en een tijdelijk token.
+- Uitgevoerde controles. Status 200, verwachte e-mail, rol `user` en aanwezigheid van het token gecontroleerd. De gebruikersinformatie bevatte geen `id`. Het project-ID en token zijn niet getoond of opgeslagen. Het Rooted-formulier is niet gewijzigd of getest met NOVI.
+- Open punten en volgende stap. Het bevestigde verzoek aansluiten op het Rooted-formulier en daar succesvolle en mislukte invoer testen.
+
+### Bestaand inlogformulier aan NOVI gekoppeld
+
+- Doel en uitgevoerd werk. Het bestaande inlogformulier verstuurt na lokale invoercontrole een `POST /api/login` via Axios en de Vite-doorgifte. Er is een laadmelding, een bevestiging en feedback bij een verkeerd wachtwoord of verbindingsprobleem. Het wachtwoordveld wordt na de poging leeggemaakt.
+- Gewijzigde bestanden. De accountformulieren, `loginWithNovi.js`, Vite-configuratie, de gedeelde NOVI-instelling in de Shop, README, werkdocument, API-controles, keuzes en beide logboeken.
+- Besluiten en leeronderwerpen. Het formulier geeft geldige invoer door aan een aparte inlogfunctie. Behandeld: `axios.post`, de uitkomst van invoercontrole, laadstatus en de NOVI-statuscode. De lokale ontwikkelserver voegt het project-ID toe. Het token wordt in deze stap alleen op aanwezigheid gecontroleerd. Registreren gebruikt hetzelfde oefenformulier als voorheen.
+- Uitgevoerde controles. In de mobiele browser het lege formulier, een echte weigering met status 401 en een echte geslaagde poging met status 200 en `token` gecontroleerd. De browser toonde de passende melding, wiste het wachtwoord en stuurde het project-ID niet vanuit het formulier mee. Bij Registreren is de eerdere oefenmelding gecontroleerd. Op desktop zijn de laadmelding, tijdelijk uitgeschakelde bediening, het ontbreken van tokenopslag en de melding bij een nagebootste verbindingsfout gecontroleerd. `npm run build` en de live Shop-controle zijn opnieuw geslaagd.
+- Open punten en volgende stap. De bevestigde inlogstatus delen via React Context. Daarna uitloggen, Mijn account en de afgesproken bestemmingen aansluiten. De NOVI-doorgifte werkt in de ontwikkelversie.
+
+### Zichtbare doorgang na inloggen
+
+- Doel en uitgevoerd werk. Gerard meldde dat het leek alsof er na inloggen niets gebeurde. Gewoon inloggen opent nu Mijn account met het bevestigde e-mailadres. Het hoofdmenu past de knop aan. Uitloggen wist de sessie en opent Home. Beide logo’s navigeren binnen React Router.
+- Gewijzigde bestanden. Hoofdapp, hoofdmenu, footer, inlogformulier, hulp voor het NOVI-verzoek, `AuthContext.jsx`, `MyAccountPage.jsx`, accountstijl, README, werkdocument, API-controles, keuzes en beide logboeken.
+- Besluiten en leeronderwerpen. React Context deelt de inlogstatus tussen pagina en menu. De sessie is tijdelijk in het geheugen, vervalt na een uur en eindigt bij verversen. Een geannuleerd inlogverzoek laat tijdens navigeren geen late doorgang plaatsvinden. Mijn account vereist een actieve sessie voor weergave.
+- Uitgevoerde controles. Met echt NOVI-antwoord status 401, een geslaagde inlog met status 200, de doorgang naar Mijn account, toetsenbordfocus, mobiel menu, behoud via het headerlogo en uitloggen naar Home gecontroleerd. In een nagebootste test met aangepaste browsertijd ook verversen, navigatie met het footerlogo en de lokale uurgrens gecontroleerd. De bouwcontrole slaagt.
+- Open punten en volgende stap. De terugkeer vanaf een boek of tarieven en de koppelingen voor favorieten en tarieven maken. De ondersteunde registratievoorziening en afscherming bij NOVI blijven apart te bevestigen.
+
+### Afsluiting
+
+- Gerard bevestigt dat de inlog werkt en vraagt om de voortgang op te slaan voor een volgende sessie. De actuele stand en volgende stap staan in `WERKDOCUMENT.md`. Het afsluitverzoek is toegevoegd aan het AI-logboek.
+- Deze sessie leverde de Shop-koppeling met echte NOVI-boeken en de gewone inlogroute naar Mijn account met uitloggen op. De controles staan hierboven en in `docs/api-controles.md`. Bij het afsluiten zijn de logboekwijzigingen gecontroleerd. De code staat lokaal in de projectmap op `codex/react-basis`.
+- Hervatten met inloggen vanuit een boekdetail en terugkeer naar hetzelfde boek. Daarna verder met favorieten zodra de eigenaarstoegang bij NOVI is bevestigd. Registratie en de route en toegang voor het tarievenbestand staan nog open.

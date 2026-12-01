@@ -1,6 +1,6 @@
 # API-controles Rooted
 
-Bijgewerkt: 10 november 2026. Deze tabel beschrijft ontvangen testresultaten en nog uit te voeren controles. De aanvragen zijn door Gerard in Swagger uitgevoerd; Codex heeft de gedeelde antwoorden beoordeeld. De API is een oefenomgeving met dagelijkse reset.
+Bijgewerkt: 1 december 2026. De tabel beschrijft eerdere testresultaten en nog uit te voeren controles. Gerard voerde die aanvragen in Swagger uit en Codex beoordeelde de gedeelde antwoorden. De latere Shop- en inlogcontroles staan eronder. De API is een oefenomgeving met dagelijkse reset.
 
 **Inhoud ontvangen** betekent dat antwoordgegevens zijn gedeeld. Dat bewijst niet automatisch de HTTP-code of welke autorisatie is meegestuurd. **Geslaagd/gemeld** onderscheidt een ontvangen antwoord van alleen een gebruikersbevestiging. Er worden geen tokens of project-ID’s in dit document opgeslagen.
 
@@ -19,6 +19,20 @@ Bijgewerkt: 10 november 2026. Deze tabel beschrijft ontvangen testresultaten en 
 | API-11 | Documentinformatie uitgelogd en ingelogd vergelijken | Gerard meldt uitgelogd 403 en bevestigt na inloggen als lezer 1 code 200 met Tarievenoverzicht (voorbeeld; bestand volgt). | Geslaagd volgens gebruikersbevestiging voor documentinformatie. Beveiliging/download van de feitelijke PDF nog niet getest; bestand ontbreekt. |
 | API-12 | Bezoekersregistratie en automatisch inloggen | Gerard meldt dat Authentication in zijn project-Swagger alleen /api/login toont; geen andere POST-regel zichtbaar. | Geen ondersteunde bezoekersregistratie bevestigd. Bij NOVI/docent navragen welke route/voorziening bedoeld is; niet concluderen dat registratie definitief onmogelijk is. Automatisch inloggen na registratie blijft afhankelijk hiervan. |
 | API-13 | Favorieten toevoegen/verwijderen met eigenaarscontrole | Nog niet uitgevoerd. | Eerst de ondersteunde eigenaarinstelling afstemmen; andere records niet wijzigen om alleen leesrechten te testen. |
+
+## Live Shop-controle op 1 december 2026
+
+Codex vroeg via de lokale Shop `GET /api/books` op. NOVI antwoordde met status 200 en de drie gekozen boeken De kracht van het Nu, Geweldloze communicatie en Vonken van verlangen. In de browser stonden alle drie titels in de Shop en de link naar de detailpagina van Vonken van verlangen werkte. De controle betrof lezen van openbare boeken.
+
+## Rechtstreekse inlogcontrole op 1 december 2026
+
+`POST /api/login` met Lezer 1 gaf status 200. Het antwoord bevatte de verwachte e-mail, de rol `user` en een inlogtoken. Bij de teruggegeven gebruikersinformatie stond geen `id`. Het project-ID en inlogtoken zijn niet getoond of vastgelegd. Bij deze eerste controle was het Rooted-inlogformulier nog niet aangesloten.
+
+## Inlogformulier in de browser op 1 december 2026
+
+Na aansluiting van het Rooted-formulier gaf NOVI bij een verkeerd wachtwoord voor Lezer 1 status 401. Het juiste wachtwoord gaf status 200 met een inlogtoken in het veld `token`. Het formulier gaf bij beide pogingen uitleg en maakte het wachtwoordveld leeg. Een leeg formulier verstuurde geen verzoek. De tokenwaarde is niet getoond of bewaard.
+
+Bij de vervolgtest via de gewone Rooted-inlogroute ging een geslaagde poging met status 200 naar Mijn account. Na een weigering met status 401 bleef het inlogformulier zichtbaar met de foutmelding. Het token bleef tijdens de app-sessie in React Context. De browsercontrole bevestigde dat het niet in `localStorage` of `sessionStorage` terechtkwam.
 
 We voeren de controles één voor één uit. Een filter zoals `userId=2` is geen vervanging voor toegangscontrole door de API. De ontbrekende afscherming wordt niet als opgelost gemarkeerd door de lijst alleen in React te filteren.
 

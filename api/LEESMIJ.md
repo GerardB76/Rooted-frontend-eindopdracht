@@ -1,6 +1,6 @@
 # Rooted — eerste API-configuratie
 
-Bijgewerkt: 23 november 2026. Versie: eerste oefenopzet. **Lokaal gecontroleerd en door Gerard in Swagger gebruikt; de uitgevoerde API-controles staan in [het controleoverzicht](../docs/api-controles.md).** Registratie, afscherming van eigen favorieten en de feitelijke PDF-opslag zijn nog niet afgerond.
+Bijgewerkt: 1 december 2026. De eerste oefenopzet is eerder door Gerard in Swagger gebruikt. De uitgevoerde API-controles staan in [het controleoverzicht](../docs/api-controles.md). Het lokale bestand bevat inmiddels de drie gekozen Shop-boeken. Deze nieuwe boekgegevens zijn nog niet naar NOVI gestuurd. Registratie, afscherming van eigen favorieten en de feitelijke PDF-opslag zijn nog niet afgerond.
 
 Uploadbestand: [rooted-startconfig.json](rooted-startconfig.json).
 
@@ -19,7 +19,7 @@ Dit bestand bevat geen project-ID, persoonlijke inloggegevens of echte klantgege
 | Collectie | Startinhoud | Bedoeling |
 | --- | --- | --- |
 | `blogs` | 10 voorbeeldartikelen, verdeeld over de vier afgesproken thema’s | Overzicht, zoeken, themafilter, datumsortering, gerelateerde artikelen en Meer artikelen testen. |
-| `books` | 3 fictieve boeken uit het Shopconcept | Boekenlijst, detailpagina en favorieten testen. Auteurs, prijzen en jaren zijn oefengegevens. |
+| `books` | 3 gekozen boeken uit de Shop met de nummers 1, 2 en 3 | De Shop haalt titel, auteur en korte omschrijving uit deze gegevens. |
 | `quotes` | 3 als AI-voorbeeldtekst gemarkeerde teksten | Carrousel testen; geen citaten van echte personen. |
 | `workshops` | 3 voorbeelden met de titels uit het Shopconcept | Openbare informatie tonen; geen bestellen of aanmelden. |
 | `documents` | 1 voorbeeldrecord voor tarieven, nog zonder bestand | Afgeschermde documentinformatie testen. Er is nog geen werkende PDF-download. |
@@ -59,9 +59,9 @@ Ook het voorkomen van dubbele favorieten moet nog worden uitgewerkt; de JSON leg
 
 ## Afbeeldingen, profielen en tarieven
 
-De beeldvelden zijn optioneel en volgen het NOVI-type `image` met veldnaam `imageUrl`. Er zijn nu geen grote beeldbestanden ingesloten. Zo blijft de eerste upload overzichtelijk. De toekomstige schermen kunnen zolang bestaande conceptbeelden of een eenvoudig invulvlak gebruiken. Afbeeldingen kunnen later via de gedocumenteerde afbeeldingsstructuur worden toegevoegd.
+Het startbestand bevat alleen velden die de huidige gegevens gebruiken. De optionele afbeeldingsvelden voor blogs, boeken en workshops en het ongebruikte prijsveld voor workshops zijn uit de configuratie gehaald. De verplichte boekenprijs blijft onderdeel van de boekgegevens.
 
-Bij het document ontbreekt `fileUrl` bewust. Er is geen niet-bestaande link ingevuld en geen PDF als afbeelding opgeslagen. Toon zolang een melding dat het tarievenbestand volgt. `onlyForCustomers: true` beschrijft onze bedoeling; de echte bescherming komt van API-rechten en de nog te regelen bestandsopslag. Een beveiligd documentrecord maakt een openbare bestandlink niet automatisch privé.
+De documentcollectie bevat voorlopig de informatie over het tarievenoverzicht. Het veld voor de bestandslink is uitgesteld tot de PDF-opslag is geregeld. `onlyForCustomers: true` beschrijft onze bedoeling. De bescherming van de PDF hangt af van de API-rechten en de bestandsopslag.
 
 Er is nog geen extra profielcollectie voor voornaam/achternaam. Die voegen we pas toe wanneer de registratieondersteuning en de noodzakelijke gegevens zijn gecontroleerd. Authenticatiegegevens worden niet nagemaakt in een eigen collectie.
 
@@ -70,10 +70,12 @@ Er is nog geen extra profielcollectie voor voornaam/achternaam. Die voegen we pa
 1. Open de [NOVI-homepagina](https://novi-backend-api-wgsgz.ondigitalocean.app/).
 2. Vul daar je eigen project-ID in.
 3. Selecteer **alleen** `rooted-startconfig.json` uit deze map en upload het bestand.
-4. Lees de melding. Bij een fout: bewaar de melding en pas het bestand gericht aan. De huidige oefengegevens zijn al teruggezien in Swagger; opnieuw uploaden is geen noodzakelijke stap voor de lopende GitHub-inrichting.
+4. Lees de melding. De vereenvoudigde configuratie is lokaal gecontroleerd. De bevestiging van NOVI volgt bij het uploaden.
 5. Open na een succesvolle upload de aangeboden Swagger UI. Dat is de testpagina waarop de beschikbare API-verzoeken staan.
 
 Je hoeft het project-ID niet in dit bestand te zetten. Het wordt apart meegestuurd bij aanvragen. Volgens Overview wordt de database dagelijks geleegd; bewaar dit bestand om de startgegevens opnieuw te kunnen laden. Opnieuw uploaden behandelen we als opnieuw vullen: testgegevens die je na de vorige upload hebt gewijzigd of toegevoegd kunnen daarbij verloren gaan; de precieze uploadwerking moet nog worden gecontroleerd.
+
+Wil je in een gevuld project alleen de boeken aanpassen, werk dan in Swagger de `books`-records met nummer 1, 2 en 3 bij met de bijbehorende velden uit het blok `data.books`. Daarvoor heb je de beheerdersrol nodig. Het veld `isExample` staat bij de gekozen boeken op `false`, zodat de Shop ze herkent als de gekozen selectie.
 
 ## Daarna controleren in Swagger
 

@@ -1,5 +1,8 @@
-import {Link} from 'react-router-dom';
+import {useContext} from 'react';
+import {Link, Navigate} from 'react-router-dom';
+import {AuthContext} from '../../context/AuthContext.jsx';
 import AccountForm from './AccountForm.jsx';
+import loginWithNovi from './loginWithNovi.js';
 import './Account.css';
 
 const emailField = {
@@ -14,12 +17,11 @@ const loginPage = {
     title: 'Fijn dat je er bent.',
     introduction: 'Log in op je persoonlijke omgeving.',
     formTitle: 'Inloggen',
-    formIntroduction: 'Vul je gegevens in om verder te gaan.',
+    formIntroduction: 'Vul je gegevens in en klik op Inloggen.',
     fields: [
         emailField,
         {name: 'password', label: 'Wachtwoord', type: 'password', autoComplete: 'current-password', placeholder: 'Je wachtwoord'},
     ],
-    message: 'De invoer is gecontroleerd. Inloggen is nog niet aangesloten.',
     nextQuestion: 'Nog geen account?',
     nextLink: '/registreren',
     nextLabel: 'Maak een account aan',
@@ -44,7 +46,16 @@ const registerPage = {
 };
 
 function AccountPage({register = false}) {
+    const {session, setSession} = useContext(AuthContext);
     const page = register ? registerPage : loginPage;
+
+    async function handleLogin(values, signal) {
+        const result = await loginWithNovi(values, signal);
+        if (result.ok && !signal.aborted) setSession(result.session);
+        return result;
+    }
+
+    if (!register && session) return <Navigate to="/mijn-account" replace />;
 
     return (
         <div className={register ? 'account-page account-register' : 'account-page account-login'}>
@@ -58,8 +69,16 @@ function AccountPage({register = false}) {
                 <section className="account-panel" aria-labelledby="account-form-title">
                     <h2 id="account-form-title">{page.formTitle}</h2>
                     <p>{page.formIntroduction}</p>
-                    <p id="account-preview" className="account-preview">Voorbeeldformulier. Gebruik oefengegevens.</p>
-                    <AccountForm key={page.formTitle} fields={page.fields} submitLabel={page.formTitle} message={page.message} />
+                    <p id="account-preview" className="account-preview">
+                        {register ? 'Voorbeeldformulier. Gebruik oefengegevens.' : 'Gebruik een Rooted-oefenaccount.'}
+                    </p>
+                    <AccountForm
+                        key={page.formTitle}
+                        fields={page.fields}
+                        submitLabel={page.formTitle}
+                        message={page.message}
+                        onValidSubmit={register ? undefined : handleLogin}
+                    />
                     <div className="account-next">
                         <p>{page.nextQuestion}</p>
                         <Link to={page.nextLink}>

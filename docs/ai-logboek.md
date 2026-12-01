@@ -2509,3 +2509,108 @@ ok super, dank je wel! Kun je me nog even helpen om de voortgang ook naar Github
 ```
 
 Toepassing: websitecode en bijbehorende projectnotities geselecteerd voor het volgende tussenpunt op de bestaande GitHub-werkbranch.
+
+## 1 december 2026 — Statusupdate bij hervatting
+
+Tool: Codex. Letterlijke gebruikersprompts:
+
+```text
+Ik wil weer verder met de opdracht. Kun je me een statusupdate geven van het project?
+```
+
+```text
+mijn antivirus zat even in de weg, kun je het nogmaals proberen?
+```
+
+Toepassing: na het tweede verzoek de projectnotities, code en lokale Git-stand gecontroleerd en de bouwcontrole uitgevoerd. De actuele stand en volgende stap zijn bijgewerkt.
+
+## 1 december 2026 — Axios installeren en instellingen uitleggen
+
+Tool: Codex met npm, lokale project- en lesbestanden en officiële Axios-documentatie. Letterlijke gebruikersprompt:
+
+```text
+kun je axios installeren en de instellingen aan me uitleggen?
+```
+
+Toepassing: Axios geïnstalleerd, de versie en bouw gecontroleerd en de instellingen uitgelegd aan de hand van de komende NOVI-koppeling.
+
+## 1 december 2026 — Eerste gegevensverzoek bekijken
+
+Tool: Codex met React, Axios, Vite en een browsertest met nagebootste antwoorden. Letterlijke gebruikersprompt:
+
+```text
+Kun je beginnen  met één eenvoudig gegevensverzoek zodat ik het ontvangen antwoord kan bekijken en begrijpen?
+```
+
+Toepassing: een lokale oefenpagina gebouwd die met één klik één boek opvraagt en de antwoordstatus en gegevens toont.
+
+## 1 december 2026 — NOVI gebruiken in de bestaande conceptsite
+
+Tool: Codex met React, Axios, Vite en een browsertest met een nagebootste NOVI-server. Letterlijke gebruikersprompt:
+
+```text
+ik wil geen oefenpagina maken. Kan ik niet gewoon de Novi-api gebruiken met onze concept website?
+```
+
+Toepassing: de oefenpagina verwijderd, de gewone Shop en boekdetails verbonden met het boekverzoek en de drie gekozen boeken klaargezet in de lokale NOVI-configuratie.
+
+## 1 december 2026 — NOVI-configuratie vereenvoudigen
+
+Tool: Codex met lokale JSON-controle via Node.js.
+
+```text
+kun jij het json voor me aanpassen en deze zo simpel mogelijk maken om problemen met de API te voorkomen?
+```
+
+Toepassing: ongebruikte optionele velden uit het bestaande uploadbestand verwijderd en de inhoud en samenhang lokaal gecontroleerd.
+
+## 1 december 2026 — Shop-koppeling controleren en volgende stap bepalen
+
+Tool: Codex met een API-controle via de lokale ontwikkelserver en een browsertest. Letterlijke gebruikersprompt:
+
+```text
+ok alles staat goed. wat is nu de volgende stap?
+```
+
+Toepassing: de drie gekozen boeken in het echte NOVI-antwoord en in de Shop gecontroleerd. De eerstvolgende stap voor de inlogfunctie vastgelegd.
+
+## 1 december 2026 — Inloggen met een proefaccount
+
+Tool: Codex met een rechtstreekse Axios-aanvraag naar NOVI. Letterlijke gebruikersprompt:
+
+```text
+okee, laten we testen of we kunnen inloggen als gebruiker. Heb je voor mij een van de proef accounts?
+```
+
+Toepassing: Lezer 1 opgezocht in de startconfiguratie en een succesvolle inlogpoging bij NOVI gecontroleerd zonder het token vast te leggen.
+
+## 1 december 2026 — Inlogformulier aan NOVI koppelen
+
+Tool: Codex met React, Axios, Vite en browsertests met het proefaccount. Letterlijke gebruikersprompt:
+
+```text
+zullen we het inlogformulier aan NOVOI koppelen?
+```
+
+Toepassing: het bestaande formulier verbonden met het NOVI-inlogverzoek en de reacties op geldige en ongeldige invoer in de browser gecontroleerd.
+
+## 1 december 2026 — Na inloggen Mijn account openen
+
+Tool: Codex met React Context, React Router en browsertests met echte en nagebootste NOVI-antwoorden. Letterlijke gebruikersprompt:
+
+```text
+er gebeurt niets als ik de email en wachtwoord invul
+```
+
+Toepassing: de bevestiging na inloggen zichtbaar gemaakt met Mijn account, de menuactie aangepast en inloggen en uitloggen in de browser gecontroleerd.
+
+## 1 december 2026 — Voortgang opslaan en sessie afronden
+
+Tool: Codex met lokale projectbestanden. Letterlijke gebruikersprompt:
+
+```text
+ok het werkt, dank je.
+Kun je de voortgang opslaan zodat we later weer verder kunnen gaan?
+```
+
+Toepassing: Gerards bevestiging vastgelegd, het werkdocument bijgewerkt en sessie 018 afgerond met een concrete volgende bouwstap.

@@ -7,8 +7,10 @@ import HomePage from './pages/home/HomePage.jsx';
 import BlogPage from './pages/blog/BlogPage.jsx';
 import BlogArticlePage from './pages/blog/BlogArticlePage.jsx';
 import ShopPage from './pages/shop/ShopPage.jsx';
+import ShopBooks from './pages/shop/ShopBooks.jsx';
 import BookDetailPage from './pages/shop/BookDetailPage.jsx';
 import AccountPage from './pages/account/AccountPage.jsx';
+import MyAccountPage from './pages/account/MyAccountPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 
 function App() {
@@ -35,10 +37,13 @@ function App() {
                     <Route path="/" element={<HomePage />} />
                     <Route path="/blog" element={<BlogPage />} />
                     <Route path="/blog/:articleId" element={<BlogArticlePage />} />
-                    <Route path="/shop" element={<ShopPage />} />
-                    <Route path="/shop/:bookId" element={<BookDetailPage />} />
+                    <Route path="/shop" element={<ShopBooks />}>
+                        <Route index element={<ShopPage />} />
+                        <Route path=":bookId" element={<BookDetailPage />} />
+                    </Route>
                     <Route path="/inloggen" element={<AccountPage />} />
                     <Route path="/registreren" element={<AccountPage register />} />
+                    <Route path="/mijn-account" element={<MyAccountPage />} />
                     <Route path="*" element={<NotFoundPage />} />
                 </Routes>
             </main>

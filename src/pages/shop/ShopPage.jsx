@@ -1,7 +1,6 @@
-import {Link} from 'react-router-dom';
+import {Link, useOutletContext} from 'react-router-dom';
 import workshopPhoto from '../../assets/rooted-bos.jpg';
 import Button from '../../components/button/Button.jsx';
-import {books} from '../../data/books.js';
 import BookCover from './BookCover.jsx';
 import './Shop.css';
 
@@ -38,6 +37,7 @@ function WorkshopCard({workshop, featured = false}) {
 }
 
 function ShopPage() {
+    const {books, bookNotice} = useOutletContext();
     const [featuredWorkshop, ...otherWorkshops] = workshops;
 
     return (
@@ -65,6 +65,7 @@ function ShopPage() {
                     <div className="shop-section-heading">
                         <h2 id="boeken" tabIndex={-1}>Boeken</h2>
                         <p>Een selectie om thuis op je eigen tempo verder te ontdekken.</p>
+                        {bookNotice && <p role="status">{bookNotice}</p>}
                     </div>
                     <div className="shop-book-list">
                         {books.map((book) => (

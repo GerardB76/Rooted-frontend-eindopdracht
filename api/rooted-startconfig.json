@@ -50,11 +50,6 @@
           "name": "isExample",
           "type": "boolean",
           "required": true
-        },
-        {
-          "name": "imageUrl",
-          "type": "image",
-          "required": false
         }
       ],
       "permissions": {
@@ -123,11 +118,6 @@
           "name": "isExample",
           "type": "boolean",
           "required": true
-        },
-        {
-          "name": "imageUrl",
-          "type": "image",
-          "required": false
         }
       ],
       "permissions": {
@@ -221,20 +211,9 @@
           "max": 5000
         },
         {
-          "name": "price",
-          "type": "number",
-          "required": false,
-          "min": 0
-        },
-        {
           "name": "isExample",
           "type": "boolean",
           "required": true
-        },
-        {
-          "name": "imageUrl",
-          "type": "image",
-          "required": false
         }
       ],
       "permissions": {
@@ -271,13 +250,6 @@
           "required": true,
           "min": 1,
           "max": 200
-        },
-        {
-          "name": "fileUrl",
-          "type": "string",
-          "required": false,
-          "min": 1,
-          "max": 2048
         },
         {
           "name": "type",
@@ -489,30 +461,30 @@
     "books": [
       {
         "id": 1,
-        "title": "Het grotere geheel",
-        "author": "Voorbeeldschrijver",
-        "description": "Fictief oefenboek voor Rooted. Deze beschrijving, auteur, prijs en het uitgavejaar zijn voorbeeldgegevens. Definitieve boekinformatie volgt later.",
-        "price": 22.5,
-        "publicationYear": 2024,
-        "isExample": true
+        "title": "De kracht van het Nu",
+        "author": "Eckhart Tolle",
+        "description": "Wat verandert er als je opmerkt wat je denkt en voelt, midden in een gewone dag? Eckhart Tolle verkent hoe je aanwezig kunt zijn bij wat er nu gebeurt. Hij introduceert ook het pijnlichaam, zijn begrip voor oude emotionele pijn die opnieuw voelbaar kan worden.",
+        "price": 24.5,
+        "publicationYear": 2023,
+        "isExample": false
       },
       {
         "id": 2,
-        "title": "Ruimte voor verbinding",
-        "author": "Voorbeeldschrijver",
-        "description": "Fictief oefenboek om het boekenoverzicht en het opslaan van favorieten te testen. Geen werkelijk te bestellen product; alle gegevens zijn voorlopig.",
-        "price": 19.95,
-        "publicationYear": 2023,
-        "isExample": true
+        "title": "Geweldloze communicatie",
+        "author": "Marshall B. Rosenberg",
+        "description": "Hoe zeg je wat je nodig hebt als een gesprek dreigt vast te lopen? Marshall B. Rosenberg laat zien hoe je gevoelens en behoeften onder woorden brengt, een concreet verzoek doet en luistert naar wat de ander bezighoudt.",
+        "price": 25,
+        "publicationYear": 2021,
+        "isExample": false
       },
       {
         "id": 3,
-        "title": "Patronen in beweging",
-        "author": "Voorbeeldschrijver",
-        "description": "Fictief oefenboek voor de boekdetailpagina. Later te vervangen door een boek uit Gerards eigen selectie met gecontroleerde gegevens en een omslag.",
-        "price": 24.5,
-        "publicationYear": 2025,
-        "isExample": true
+        "title": "Vonken van verlangen",
+        "author": "Wibe Veenbaas en Joke Goudswaard",
+        "description": "Welke plek neem je in je familie in, en wat verlang je zelf? Wibe Veenbaas en Joke Goudswaard verbinden deze vragen met de praktijk van familieopstellingen. Met voorbeelden, verhalen en gedichten laten ze zien hoe je met een systemische blik naar vertrouwde relaties kunt kijken.",
+        "price": 47,
+        "publicationYear": 2019,
+        "isExample": false
       }
     ],
     "quotes": [
