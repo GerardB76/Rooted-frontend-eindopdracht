@@ -1,6 +1,7 @@
 import {useContext} from 'react';
-import {Link, Navigate} from 'react-router-dom';
+import {Link, Navigate, useLocation} from 'react-router-dom';
 import {AuthContext} from '../../context/AuthContext.jsx';
+import {books} from '../../data/books.js';
 import AccountForm from './AccountForm.jsx';
 import loginWithNovi from './loginWithNovi.js';
 import './Account.css';
@@ -47,6 +48,9 @@ const registerPage = {
 
 function AccountPage({register = false}) {
     const {session, setSession} = useContext(AuthContext);
+    const location = useLocation();
+    const returnBook = !register && books.find((book) => book.id === location.state?.bookId);
+    const returnRates = !register && location.state?.rates === true;
     const page = register ? registerPage : loginPage;
 
     async function handleLogin(values, signal) {
@@ -55,7 +59,11 @@ function AccountPage({register = false}) {
         return result;
     }
 
-    if (!register && session) return <Navigate to="/mijn-account" replace />;
+    if (!register && session) {
+        if (returnRates) return <Navigate to="/tarieven" replace />;
+        const destination = returnBook ? `/shop/${returnBook.id}` : '/mijn-account';
+        return <Navigate to={destination} replace />;
+    }
 
     return (
         <div className={register ? 'account-page account-register' : 'account-page account-login'}>
@@ -68,7 +76,8 @@ function AccountPage({register = false}) {
             <div className="content-container account-layout">
                 <section className="account-panel" aria-labelledby="account-form-title">
                     <h2 id="account-form-title">{page.formTitle}</h2>
-                    <p>{page.formIntroduction}</p>
+                    <p>{returnRates ? 'Log in om de tarieven te bekijken.' :
+                        returnBook ? 'Log in om dit boek te bewaren' : page.formIntroduction}</p>
                     <p id="account-preview" className="account-preview">
                         {register ? 'Voorbeeldformulier. Gebruik oefengegevens.' : 'Gebruik een Rooted-oefenaccount.'}
                     </p>
@@ -81,7 +90,7 @@ function AccountPage({register = false}) {
                     />
                     <div className="account-next">
                         <p>{page.nextQuestion}</p>
-                        <Link to={page.nextLink}>
+                        <Link to={page.nextLink} state={location.state}>
                             {page.nextLabel} <span aria-hidden="true">↗</span>
                         </Link>
                     </div>

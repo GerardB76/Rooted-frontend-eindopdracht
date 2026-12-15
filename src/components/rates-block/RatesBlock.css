@@ -14,11 +14,6 @@
     font-size: 14px;
 }
 
-.rates-message {
-    width: 100%;
-    max-width: none;
-}
-
 @media (max-width: 600px) {
     .rates-block {
         flex-direction: column;

@@ -6,7 +6,7 @@ function ArticleCard({article, featured = false}) {
 
     return (
         <article className={featured ? 'article-card article-card-featured' : 'article-card'}>
-            <img className="article-card-image" src={article.image} alt={article.imageAlt} loading="lazy" />
+            {article.image && <img className="article-card-image" src={article.image} alt={article.imageAlt} loading="lazy" />}
             <div className="article-card-copy">
                 <p className="article-card-topic">{featured && 'Uitgelicht · '}{article.topic}</p>
                 <Heading className="article-card-title">{article.title}</Heading>

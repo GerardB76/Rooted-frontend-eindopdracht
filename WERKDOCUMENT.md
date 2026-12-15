@@ -1,18 +1,18 @@
 # Wegwijzer en voortgang
 
-Bijgewerkt: 1 december 2026.
+Bijgewerkt: 15 december 2026.
 
 ## Huidige fase
 
-Rooted zit in de bouwfase. De React-site heeft een homepage met citaten, diensten en een tijdelijke tarievenmelding, een blog met vier artikelen, een shop met drie boekdetails, een inlogformulier met NOVI-controle en een oefenformulier voor Registreren. Blog leest de artikelen uit lokale bestanden. Contact blijft volgens afspraak inactief.
+Rooted zit in de bouwfase. De React-site heeft een homepage met citaten, diensten en een tarievenpagina met afgeschermde documentinformatie, een blog met vier artikelen, een shop met drie boekdetails, een inlogformulier met NOVI-controle en een oefenformulier voor Registreren. Home en Blog delen de NOVI-artikellijst. Blog ondersteunt zoeken op titel en introductie, filteren op thema en bij voldoende aanbod meer resultaten tonen. Lokale artikelen blijven beschikbaar bij uitval. Contact blijft volgens afspraak inactief.
 
-Het laatste Git-tussenpunt `ec2a676` staat op werkbranch `codex/react-basis`. De bouwvoortgang van sessie 018 is opgeslagen in de lokale projectbestanden. `npm run build` is op 1 december geslaagd. De uitgevoerde browser- en API-controles staan in het sessielogboek en in `docs/api-controles.md`.
+Het laatste Git-tussenpunt op codex/react-basis en de lokaal bekende GitHub-stand is 33165d3 (Koppel Shop en inloggen aan de NOVI API). De wijzigingen van sessie 019 staan lokaal. De bouwcontrole is op 15 december geslaagd.
 
 De bestaande Shop haalt in de lokale ontwikkelversie met Axios 1.21.1 de boektitels, auteurs en korte omschrijvingen op via `GET /api/books`. De drie gekozen boeken zijn op 1 december in een echt NOVI-antwoord met status 200 en in de lokale Shop gezien. De boekdetailpagina’s delen dezelfde lijst en bewaren hun bestaande webadressen. Het startbestand staat in `api/rooted-startconfig.json`. De Shop toont opgeslagen boekinformatie als de koppeling geen bruikbare gegevens levert.
 
-Het Rooted-inlogformulier stuurt geldige invoer in de ontwikkelversie naar `POST /api/login`. Na een geslaagde inlog opent Mijn account en toont het menu die bestemming. React Context deelt de inlogstatus tijdens het navigeren. De sessie eindigt na een uur, bij verversen of via Uitloggen. Op 1 december zijn de inlog en uitlog in de browser bevestigd met Lezer 1 en de echte NOVI API. Gerard bevestigde daarna dat inloggen bij hem werkt.
+Het Rooted-inlogformulier stuurt geldige invoer in de ontwikkelversie naar `POST /api/login`. Na gewoon inloggen opent Mijn account en toont het menu die bestemming. React Context deelt de inlogstatus tijdens het navigeren. De sessie eindigt na een uur, bij verversen of via Uitloggen. Op 1 december zijn de inlog en uitlog in de browser bevestigd met Lezer 1 en de echte NOVI API. Gerard bevestigde daarna dat inloggen bij hem werkt.
 
-Sessie 018 is afgerond op 1 december. Volgende bouwstap: de inlogroute vanaf een boekdetail aansluiten, zodat iemand na inloggen terugkeert naar hetzelfde boek. Favorieten opslaan volgt zodra de afscherming per gebruiker bij NOVI is bevestigd. Ook de tarievenroute, PDF-beveiliging en bezoekersregistratie staan nog open. Voor Blog volgen zoeken, themafilter en meer resultaten tonen.
+Sessie 019 loopt. De Shop, boekdetails en Mijn account delen oefenfavorieten. Inloggen via een hartje opent hetzelfde boek zonder automatisch bewaren. Klik daarna nogmaals om te bewaren. Per oefenaccount blijft de lijst bij opnieuw inloggen in hetzelfde tabblad bestaan tot vernieuwen of sluiten. De bediening is in Chrome getest met nagebootste antwoorden. Echte favorietenopslag staat uit. De drie workshopkaarten gebruiken in de ontwikkelversie GET /api/workshops met lokale teksten als reserve. Gerard heeft het vernieuwde startbestand geüpload. Op 15 december bevestigde npm run check:novi HTTP 200 en overeenstemming voor 3 boeken, 3 workshops, 9 citaten en 4 blogs. De workshops blijven bewust als voorbeeld gemarkeerd. De publicatiedatums zijn voorlopig. De citatencarrousel gebruikt in de ontwikkelversie GET /api/quotes met lokale reserve per citaat. Chrome is getest met oefenantwoorden. Gerard bevestigt HTTP 200 voor quotes op Home. Nieuwe detailroutes en documentinformatie zijn in Chrome getest met oefenantwoorden. Gerards live controle met npm run check:routes is op 15 december voor alle negen controles geslaagd. Volgende stap is de nieuwe routes in de lokale website met echte NOVI-antwoorden doorlopen. Nog open staan een ondersteunde registratieroute, afgedwongen eigenaarstoegang voor favorieten en een afgeschermd tarievenbestand. Zie docs/api-controles.md.
 
 ## Waar staat wat?
 
@@ -244,3 +244,8 @@ De bouw en beide pagina’s zijn lokaal gecontroleerd. Volgende stap voor accoun
 ## Git-tussenpunt — 25 november 2026
 
 Het tussenpunt op `codex/react-basis` omvat de verdere homepage, de Blog met vier artikelen, de Shop met drie boekdetails en de twee oefenformulieren. De broncode en bijgewerkte projectnotities horen bij dit tussenpunt. Het losse ontwerparchief blijft lokaal. De build is geslaagd. De volgende accountstap is de echte NOVI-inlog.
+
+
+## Beelden in de Shop gekoppeld - 15 december 2026
+
+De drie uitgeversomslagen uit `src/assets` staan op de boekkaarten en detailpagina's. De groepsfoto staat bij Kennismaken met systemisch werk, de handenfoto bij Patronen in verbinding en het bospad bij Jouw plek in het geheel. De zes afbeeldingen zijn zichtbaar gecontroleerd in Chrome op desktop. Ook de omslag op de detailpagina van Vonken van verlangen is gecontroleerd. De bouw is geslaagd. De volgende Shop-stap is de boekroute met een echt NOVI-oefenaccount controleren.

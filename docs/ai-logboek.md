@@ -2614,3 +2614,239 @@ Kun je de voortgang opslaan zodat we later weer verder kunnen gaan?
 ```
 
 Toepassing: Gerards bevestiging vastgelegd, het werkdocument bijgewerkt en sessie 018 afgerond met een concrete volgende bouwstap.
+
+## 15 december 2026 - Inloggen vanaf een boek
+
+Tool: Codex met lokale projectbestanden. Letterlijke gebruikersprompt:
+
+```text
+Ik wil verder met Rooted, mijn frontend-eindopdracht voor NOVI. Lees eerst AGENTS.md, WERKDOCUMENT.md en sessie 018 in docs/sessielogboek.md. Begeleid me in eenvoudig Nederlands en leg bij elke betekenisvolle wijziging uit wat je doet, waarom en hoe ik het zelf kan testen.
+
+Huidige stand
+- Sessie 018 is op 1 december 2026 afgerond. De lokale werkbranch codex/react-basis en de laatst bekende GitHub-stand staan beide op commit 33165d3, ‘Koppel Shop en inloggen aan de NOVI API’. Het werkdocument noemt nog het vorige Git-tussenpunt.
+- De lokale Shop haalt drie gekozen boeken uit de echte NOVI API. De Blog gebruikt voorlopig lokale gegevens.
+- Het inlogformulier werkt met NOVI. Gewoon inloggen opent Mijn account, het menu past zich aan en uitloggen brengt je terug naar Home. Ik heb bevestigd dat inloggen bij mij werkt. De sessie blijft actief tijdens navigeren en eindigt bij verversen of na een uur.
+- Start de lokale site met npm run dev. Het NOVI-project-ID staat in .env.local.
+
+Eerstvolgende stap
+Sluit de inlogroute aan vanaf het hartje op een boekdetailpagina. Een uitgelogde bezoeker krijgt op het inlogscherm de uitleg ‘Log in om dit boek te bewaren’. Na succesvol inloggen keert die terug naar exact hetzelfde boek. Controleer ook dat gewoon inloggen via het menu nog steeds Mijn account opent.
+
+Het daadwerkelijk bewaren van favorieten volgt zodra NOVI afdwingt dat iedere gebruiker alleen bij de eigen favorieten kan. De eerdere test staat in docs/api-controles.md. Bezoekersregistratie en de toegang tot de tarieven-pdf staan ook nog open.
+
+Gebruik de bestaande aanpak met JavaScript, React Context, React Router, Axios en eigen CSS met Flexbox. Kijk voor de afspraken over de inlogroute in docs/functioneel-ontwerp-voorstel.md, met name FE-03 en FE-21. Werk na de bouwstap het werkdocument en de logboeken bij.
+```
+
+Toepassing: boekroute gebouwd en met nagebootste antwoorden in Chrome gecontroleerd, inclusief de gewone menuroute.
+
+## 15 december 2026 - Project openen en hartjes in de Shop
+
+Tool: Codex met lokale projectbestanden. Letterlijke gebruikersprompts:
+
+```text
+in welke map staat de opdracht zodat ik deze kan openen in webstorm
+```
+
+```text
+we moeten het hartje nog inbouwen bij de boeken in de shop. Kun je dit maken?
+```
+
+Toepassing: projectpad uitgelegd en het hartje aan de gedeelde boekomslag toegevoegd.
+
+
+## 15 december 2026 - boekomslagen ophalen
+
+Tool: Codex met webzoekfunctie en Chrome. Drie officiële uitgeversomslagen lokaal opgeslagen en als JPEG gecontroleerd.
+
+Letterlijke gebruikersprompt:
+
+~~~text
+kun je afbeeldingen van de boekcovers online zoeken en deze bij de assets plaatsen zodat we deze kunnen plaatsen op de website?
+~~~
+
+
+
+## 15 december 2026 - foto's voor workshops en trainingen zoeken
+
+Tool: Codex met web- en beeldzoekfunctie.
+
+Letterlijke gebruikersprompt:
+
+~~~text
+ik wil ook afbeeldingen zoeken voor de sectie 'workshop & trainingen'.  Kun je voor elk van de 3 items drie afbeeldingen zoeken waaruit ik vervolgens kan kiezen?
+~~~
+
+
+
+## Workshopfoto’s A1, B3 en C3 opslaan
+
+Tool: Codex met Chrome en lokale bestandscontrole.
+
+Letterlijke gebruikersprompt:
+
+~~~text
+A1, B3, C3
+kun je deze ook in de map assets zetten?
+~~~
+
+## 15 december 2026 - beelden koppelen aan de Shop-kaarten
+
+Tool: Codex met lokale projectbestanden en Chrome.
+
+Letterlijke gebruikersprompt:
+
+~~~text
+kun je de afbeeldingen van de boeomslagen en voor het deel workshop & training aan de juiste kaarten koppelen in webstorm?
+~~~
+
+## 15 december 2026 - Favorieten met oefenantwoorden
+
+Tool: Codex met lokale projectbestanden. Letterlijke gebruikersprompts en gekozen antwoord:
+
+```text
+wat is de volgende stap?
+```
+
+```text
+okee, laten we eerst de volledige favorietenfunctionaliteit afmaken
+```
+
+```text
+Blijf bij NOVI. Bouw en test alles met oefenantwoorden en laat echte opslag uit tot de afscherming klopt.
+```
+
+Toepassing: favorieten beheren met gedeelde React Context en oefenantwoorden van Axios. Echte opslag blijft uit.
+
+## 15 december 2026 - NOVI-koppelingen plannen
+
+Tool: Codex met lokale projectbestanden. Letterlijke gebruikersprompts:
+
+```text
+Maakt de website nu gebruik van de Novi-api?
+```
+
+```text
+ok, laten we dat gaan doen. welke stappen moeten we nemen?
+```
+
+Toepassing: huidige koppelingen en startgegevens gecontroleerd en een volgorde voor de API-koppelingen voorgesteld.
+
+## 15 december 2026 - NOVI-configuratie en workshops
+
+Tool: Codex met lokale projectbestanden. Letterlijke gebruikersprompts:
+
+```text
+ok, kun je stap 1 en 2 uitvoeren?
+```
+
+```text
+als ik moet inloggen in de API moet je het laten weten
+```
+
+Toepassing: configuratie en leesrechten gecontroleerd, workshops gekoppeld en met oefenantwoorden getest. Voor openbaar lezen is geen bezoekerslogin nodig.
+
+## 15 december 2026 - Statuscodes in de Shop
+
+Tool: Codex met lokale projectbestanden. Letterlijke gebruikersprompt:
+
+```text
+beide geven een 200 code
+```
+
+Toepassing: de gemelde statuscodes voor books en workshops vastgelegd.
+
+## 15 december 2026 - Antwoord met workshops
+
+Tool: Codex met lokale projectbestanden. Letterlijke gebruikersprompt:
+
+```json
+[
+    {
+        "id": 1,
+        "title": "Kennismaken met systemisch werk",
+        "description": "Voorbeeldworkshop voor Rooted. Maak kennis met de onderwerpen op deze website. Inhoud, duur en eventuele prijs worden later bepaald. Bestellen en aanmelden zijn niet beschikbaar.",
+        "isExample": true
+    },
+    {
+        "id": 2,
+        "title": "Patronen in verbinding",
+        "description": "Voorbeeldtraining voor de openbare Shop. De titel en beschrijving zijn oefengegevens; dit is geen bestaand of te boeken aanbod. Bestellen en aanmelden zijn niet beschikbaar.",
+        "isExample": true
+    },
+    {
+        "id": 3,
+        "title": "Jouw plek in het geheel",
+        "description": "Voorbeeldworkshop om de vormgeving van het aanbod te testen. Definitieve informatie volgt later. Bestellen en aanmelden zijn niet beschikbaar.",
+        "isExample": true
+    }
+]
+```
+
+Toepassing: alle drie de records vergeleken met de lokale omschrijvingen en de voorwaarden in de Shop.
+
+## 15 december 2026 - Eerst de andere gegevens controleren
+
+Tool: Codex met lokale projectbestanden. Letterlijke gebruikersprompt:
+
+```text
+kunnen we eerst ook de andere zaken checken, dan passen we daarna de teksten in de novi api aan
+```
+
+Toepassing: lokale gegevens vergeleken en een leescontrole voor de openbare NOVI-lijsten toegevoegd. Geen online wijzigingen.
+
+## 15 december 2026 - Lokale startconfiguratie
+
+Tool: Codex met lokale projectbestanden. Letterlijke gebruikersprompt:
+
+```text
+okee, laten we het json-bestand aanpassen
+```
+
+Toepassing: vier artikelen en negen citaten overgenomen en de lokale vergelijking bijgewerkt. Geen upload.
+
+## 15 december 2026 - Afbeeldingen lokaal houden
+
+Tool: Codex met lokale projectbestanden. Letterlijke gebruikersprompts:
+
+```text
+hebben we een patch request nodig om afbeeldingen op te slaan in de database van NOVI?
+```
+
+```text
+okee, ik ga met je advies mee. Ik heb geen instructie gekregen vanuit de opleiding om met een patch request te werken
+```
+
+Toepassing: keuze voor lokale afbeeldingen vastgelegd.
+
+## 15 december 2026 - Citaten koppelen
+
+Tool: Codex met lokale projectbestanden. Letterlijke gebruikersprompts:
+
+```text
+ok, wat is de volgende stap
+```
+
+```text
+ja
+```
+
+Toepassing: stap 3 uitgelegd en na bevestiging de carrousel op Home gekoppeld aan NOVI.
+
+## 15 december 2026 - Live controle van citaten
+
+Tool: Codex met lokale projectbestanden. Letterlijke gebruikersprompt:
+
+```text
+yes!
+```
+
+Toepassing: bevestiging van HTTP 200 bij quotes op de homepage vastgelegd.
+
+## 15 december 2026 - Resterende databasekoppelingen
+
+Tool: Codex met lokale projectbestanden. Letterlijke gebruikersprompt:
+
+```text
+Kun je zelf alle resterende onderdelen van de website op de database aansluiten?
+```
+
+Toepassing: artikelen, boekdetails en tariefinformatie aangesloten, controles toegevoegd en resterende afhankelijkheden vastgelegd.

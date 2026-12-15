@@ -1,14 +1,56 @@
 import {useEffect, useState} from 'react';
-import quotes from './quotes.js';
+import axios from 'axios';
+import localQuotes from './quotes.js';
 import './QuoteCarousel.css';
 
 const rotationDelay = 7000;
 
+function isValidQuote(item) {
+    return item?.isExample === false
+        && typeof item.text === 'string' && item.text.trim() !== ''
+        && typeof item.author === 'string' && item.author.trim() !== ''
+        && typeof item.source === 'string' && item.source.startsWith('https://')
+        && typeof item.translated === 'boolean';
+}
+
 function QuoteCarousel() {
+    const [quotes, setQuotes] = useState(localQuotes);
+    const [notice, setNotice] = useState(__NOVI_ENABLED__ ? 'Citaten laden…' : '');
     const [quoteIndex, setQuoteIndex] = useState(0);
     const [isPaused, setIsPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const [isHovered, setIsHovered] = useState(false);
     const quote = quotes[quoteIndex];
+
+    useEffect(() => {
+        if (!__NOVI_ENABLED__) return;
+        const controller = new AbortController();
+
+        async function loadQuotes() {
+            try {
+                const {data} = await axios.get('/novi/api/quotes', {
+                    signal: controller.signal,
+                    timeout: 10000,
+                });
+                if (!Array.isArray(data)) throw new Error('Geen citatenlijst ontvangen.');
+
+                // De nummers in het startbestand volgen de gekozen volgorde vanaf 1.
+                const orderedQuotes = localQuotes.map((localQuote, index) => {
+                    const item = data.find((record) => record?.id === index + 1);
+                    return isValidQuote(item) ? item : localQuote;
+                });
+                const hasFallback = orderedQuotes.some((item, index) => item === localQuotes[index]);
+                setQuotes(orderedQuotes);
+                setNotice(hasFallback ? 'Voor ontbrekende of onvolledige citaten tonen we de lokale versie.' : '');
+            } catch {
+                if (!controller.signal.aborted) {
+                    setNotice('Citaten ophalen is niet gelukt. Je ziet de lokale citaten.');
+                }
+            }
+        }
+
+        loadQuotes();
+        return () => controller.abort();
+    }, []);
 
     useEffect(() => {
         if (isPaused || isHovered) {
@@ -20,7 +62,7 @@ function QuoteCarousel() {
         }, rotationDelay);
 
         return () => window.clearInterval(timer);
-    }, [isPaused, isHovered]);
+    }, [isPaused, isHovered, quotes.length]);
 
     function changeQuote(step) {
         setIsPaused(true);
@@ -42,6 +84,7 @@ function QuoteCarousel() {
             onFocus={pauseForKeyboard}
         >
             <div className="content-container">
+                {notice && <p role="status">{notice}</p>}
                 <figure className="quote-content" aria-live={isPaused ? 'polite' : 'off'}>
                     <blockquote cite={quote.source}>
                         <p>“{quote.text}”</p>

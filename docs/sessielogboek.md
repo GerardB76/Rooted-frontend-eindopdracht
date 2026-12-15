@@ -1253,3 +1253,135 @@ Gerard vraagt de gebouwde voortgang naar GitHub te sturen. Geselecteerd voor het
 - Gerard bevestigt dat de inlog werkt en vraagt om de voortgang op te slaan voor een volgende sessie. De actuele stand en volgende stap staan in `WERKDOCUMENT.md`. Het afsluitverzoek is toegevoegd aan het AI-logboek.
 - Deze sessie leverde de Shop-koppeling met echte NOVI-boeken en de gewone inlogroute naar Mijn account met uitloggen op. De controles staan hierboven en in `docs/api-controles.md`. Bij het afsluiten zijn de logboekwijzigingen gecontroleerd. De code staat lokaal in de projectmap op `codex/react-basis`.
 - Hervatten met inloggen vanuit een boekdetail en terugkeer naar hetzelfde boek. Daarna verder met favorieten zodra de eigenaarstoegang bij NOVI is bevestigd. Registratie en de route en toegang voor het tarievenbestand staan nog open.
+
+## Sessie 019 - 15 december 2026 - lopend
+
+- Doel en werk. Hartje gekoppeld aan Inloggen met de afgesproken uitleg en terugkeer naar hetzelfde boek. Bijgewerkt Git-tussenpunt 33165d3 gecontroleerd tegen de lokaal bekende stand van de werkbranch.
+- Gewijzigd. src/pages/shop/BookDetailPage.jsx, src/pages/account/AccountPage.jsx, WERKDOCUMENT.md, docs/keuzes-en-reflecties.md, docs/ai-logboek.md en docs/sessielogboek.md.
+- Besluit en leeronderwerpen. Link en useLocation geven de boekcode door. React Context deelt de sessie. Zonder bekende boekcode opent Mijn account. Geen automatische opslag.
+- Controles. npm run build geslaagd. npm run dev gestart, maar Chrome kon de lokale server vanuit de testomgeving niet bereiken. Daarom in Chrome een tijdelijke bouw in het geheugen met ingeschakelde inlogfunctie en nagebootste API-antwoorden getest. Hartje via Enter, uitleg, lege invoer, weigering (401) en opnieuw proberen, terugkeer op alle drie de boekadressen, uitgeschakeld hartje en menuroute naar Mijn account geslaagd. Geweldloze communicatie getest op 390 pixels breed.
+- Volgende stap. Boekroute lokaal met een echt NOVI-oefenaccount controleren. Favorieten wachten op afscherming per gebruiker. Registratie en tarieven-pdf blijven open.
+
+### Hartjes bij de drie boeken in de Shop
+
+- Doel en werk. Projectpad voor WebStorm uitgelegd. Hartje verplaatst naar de gedeelde boekomslag, contrast verbeterd en ruimte gemaakt op smalle kaarten.
+- Gewijzigd. In src/pages/shop/ zijn BookCover.jsx, BookDetailPage.jsx, ShopPage.jsx en Shop.css aangepast, plus WERKDOCUMENT.md, beide logboeken en keuzes-en-reflecties.md.
+- Besluit en leeronderwerpen. Hergebruik van een React-onderdeel en toegankelijke namen per boek. Een hartje vanuit het overzicht leidt via Inloggen naar de gekozen detailpagina. Bewaren blijft uitgeschakeld.
+- Controles. Bouw geslaagd. Chrome met nagebootste antwoorden op 1366, 735, 390 en 320 pixels. Drie bereikbare hartjes, klik of Enter, inloguitleg, juiste boekroute en uitgeschakelde hartjes na terugkeer in de Shop gecontroleerd. De overlap op 735 pixels is verholpen en opnieuw getest.
+- Volgende stap. De route vanuit de Shop met een echt NOVI-oefenaccount controleren. Afscherming van favorieten, registratie en tarieven blijven open.
+
+
+### Boekomslagen voor de Shop verzameld
+
+- Doel en uitgevoerd werk. De vooromslagen gezocht op de pagina’s van de drie uitgevers en als afzonderlijke JPEG-bestanden opgeslagen in src/assets.
+- Bron AnkhHermes, De kracht van het Nu, ISBN 9789020220827. https://www.ankh-hermes.nl/boek/de-kracht-van-het-nu/ → boek-cover-de-kracht-van-het-nu.jpg (320 × 402).
+- Bron Lemniscaat, Geweldloze communicatie, ISBN 9789047703617. https://lemniscaat.nl/boeken/geweldloze-communicatie → boek-cover-geweldloze-communicatie.jpg (1310 × 1998).
+- Bron Phoenix Opleidingen, Vonken van verlangen, ISBN 9789080050778. https://www.phoenixopleidingen.nl/webshop/producten/boek-vonken-van-verlangen/ → boek-cover-vonken-van-verlangen.jpg (363 × 534).
+- Besluit en leeronderwerp. De boekomslagen herkenbaar benoemd met het voorvoegsel boek-cover, zodat de foto bij het blogartikel over geweldloze communicatie een eigen naam houdt. De JPEG’s zijn bestanden die de bestaande React-component later kan laden.
+- Controle. Alle drie zijn vanaf de lokale schijf als JPEG geopend en de afmetingen zijn vastgesteld. Geen code gewijzigd; de weergave in de Shop volgt bij koppeling.
+- Gewijzigd. Drie afbeeldingen in src/assets, WERKDOCUMENT.md en beide logboeken. Volgende stap voor de omslagen: koppelen aan de gedeelde boekkaart en het boekdetail.
+
+
+
+### Fotoselectie voor workshops en trainingen
+
+- Doel en uitgevoerd werk. Voor de drie items in ShopPage.jsx elk drie mogelijke liggende foto's gezocht. Vooruitblik op de beeldkeuze, vóór verwerking in de Shop.
+  - A1: Gesprek met begeleider (Tima Miroshnichenko) — https://www.pexels.com/photo/group-of-people-sitting-on-chair-5711030/
+  - A2: Notities aan tafel (Kampus Production) — https://www.pexels.com/photo/a-person-writing-on-a-notebook-6829475/
+  - A3: Samen bespreken (RDNE Stock project) — https://www.pexels.com/photo/a-group-of-people-discussing-on-a-wooden-table-7889208/
+  - B1: Vlechten met natuurlijke vezels (Alexander Paul) — https://www.pexels.com/photo/hands-of-a-person-weaving-blades-of-grass-16881402/
+  - B2: Houten puzzel (kaboompics) — https://www.pexels.com/photo/hands-of-woman-and-a-girl-playing-with-objects-on-wooden-table-6956661/
+  - B3: Handen op elkaar (Diva Plavalaguna) — https://www.pexels.com/photo/a-group-of-people-stacking-their-hands-6146706/
+  - C1: Stoel in daglicht (Maru García Sánchez) — https://www.pexels.com/photo/elegant-wooden-chair-in-sunlit-room-corner-28529915/
+  - C2: Boomwortels met mos (Saleh Almawed) — https://www.pexels.com/photo/mossy-tree-trunk-19473379/
+  - C3: Bospad met zonlicht (OVAN) — https://www.pexels.com/photo/pathway-in-woods-545573/
+- Controle. Negen individuele Pexels-bronpagina's geraadpleegd en titel, beschrijving, fotograaf, verhouding en licentielabel gecontroleerd. De foto's zijn zoekopties en worden na Gerards keuze toegevoegd. Geen websitecode gewijzigd.
+- Gewijzigd. Beide logboeken. Volgende stap: een foto per item kiezen, daarna de gekozen bestanden toevoegen.
+
+
+
+### Gekozen workshopfoto’s opgeslagen
+
+- Doel en werk. Gerards keuze A1, B3 en C3 opgeslagen in src/assets. Tima Miroshnichenko (Pexels 5711030) hoort bij workshop-kennismaken-systemisch-werk.jpg. Diva Plavalaguna (Pexels 6146706) hoort bij training-patronen-in-verbinding.jpg. OVAN (Pexels 545573) hoort bij workshop-jouw-plek-in-het-geheel.jpg. Bronpagina’s staan bij de fotoselectie hierboven.
+- Controle. Alle drie de lokale bestanden zijn geopend als JPEG van 1200 × 800 pixels. Gekozen voor deze liggende webmaat voor de workshopkaarten.
+- Gewijzigd. Drie foto’s, WERKDOCUMENT.md en beide logboeken. Volgende stap. Foto’s koppelen aan de bestaande workshopkaarten.
+
+### Beelden aan de Shop-kaarten gekoppeld
+
+- Doel en werk. A1, B3 en C3 gekoppeld aan Kennismaken met systemisch werk, Patronen in verbinding en Jouw plek in het geheel. De omslagen gekoppeld aan De kracht van het Nu, Geweldloze communicatie en Vonken van verlangen. De boekkaarten en detailpagina's gebruiken hetzelfde React-onderdeel.
+- Gewijzigd. `src/data/books.js`, `src/pages/shop/BookCover.jsx`, `src/pages/shop/ShopPage.jsx`, `src/pages/shop/Shop.css`, WERKDOCUMENT.md, beide logboeken en keuzes-en-reflecties.md.
+- Besluit en leeronderwerpen. Elke kaart haalt zijn afbeelding uit de gegevens van het eigen item. De uitsnede is gecentreerd bij workshopfoto's. Boekomslagen behouden hun verhoudingen en zijn volledig zichtbaar.
+- Controles. `npm run build` geslaagd. In Chrome op desktop zijn alle zes afbeeldingen in de Shop en de omslag op het detail van Vonken van verlangen gezien. Mobiele weergave is bij deze aanpassing niet gecontroleerd.
+- Volgende stap. De boekroute met een echt NOVI-oefenaccount controleren. Favorieten, registratie en de tarievenroute staan nog open.
+
+### Favorieten beheren met oefenantwoorden
+
+- Doel en werk. Hartjes op overzicht en detail gekoppeld aan Mijn favorieten op Mijn account. Bewaren, verwijderen, boek openen, lege lijst, laden, opnieuw proberen en foutmeldingen gebouwd.
+- Gewijzigd. src/main.jsx, src/context/FavoritesContext.jsx, src/data/favorites.js en exerciseAdapter.js, src/components/FavoriteStatus.jsx, de drie Shop-onderdelen en Shop.css, MyAccountPage.jsx, Account.css, tests/favorites.test.js, README.md, WERKDOCUMENT.md, API-controles, keuzes en beide logboeken.
+- Besluit en leeronderwerpen. Gerard koos oefenantwoorden tot NOVI eigenaarstoegang afdwingt. React Context, Axios-verzoeken met lokale adapter, verschil tussen boeknummer en favorietnummer, annuleren en testen. Alleen tijdelijke lijsten per oefenaccount.
+- Controles. npm run build en twee Node-tests geslaagd, inclusief dubbele opslag, scheiding van oefenlijsten en annulering. Chrome met nagebootste inlog en boeken, op desktop en 390 pixels. Inlog via hartje, geen automatische opslag, Enter, bewaren, stand op overzicht, verwijderen via account en detail, twee accounts, opnieuw inloggen, lege lijst en Shop-link gecontroleerd. Fouten bij laden, bewaren en verwijderen in de tijdelijke testversie nagebootst. Opnieuw laden en behoud van de vorige stand gecontroleerd. Geen favorietenverkeer naar NOVI.
+- Open en volgende stap. De NOVI-host was onbereikbaar. Echte eigenaarstoegang, gegevensformaat en boekroute met echt NOVI-account controleren. FE-24 is alleen binnen het huidige tabblad aangetoond. De oefenversie telt nog niet als afgeronde externe API-koppeling.
+
+### Vervolgplan voor NOVI
+
+- Doel en werk. Bestaande koppelingen, opleidingseisen en startinhoud naast elkaar gelegd. Voorstel voor zes zinvolle ophaalfuncties vastgelegd.
+- Gewijzigd. WERKDOCUMENT.md, docs/projectplan.md, docs/ai-logboek.md en docs/sessielogboek.md.
+- Besluit en leeronderwerpen. Workshops eerst voorgesteld. Onderscheid tussen gegevens ophalen en wijzigingen opslaan. Echte favorieten blijven uit.
+- Controles. Lokale configuratie bevat drie passende workshoptitels, tien voorbeeldblogs en drie voorbeeldcitaten. De eerder geteste adressen voor workshops en citaten wijken af van de collectienamen. Geen live verzoeken of codewijzigingen in deze stap.
+- Volgende stap. Workshopadres en velden bevestigen en Shop aansluiten. Registratie en eigenaarstoegang bij NOVI blijven open.
+
+### NOVI-configuratie en drie workshopkaarten
+
+- Doel en werk. Projectinstelling, collectie, leesrechten en eerdere testadressen gecontroleerd. Shop met Axios aangesloten. Alleen de drie lokale startomschrijvingen aangepast aan de site.
+- Gewijzigd. vite.config.js, src/pages/shop/ShopPage.jsx, api/rooted-startconfig.json, README.md, WERKDOCUMENT.md, projectplan, API-controles, keuzes en beide logboeken.
+- Besluiten en leeronderwerpen. Openbaar GET-verzoek, useEffect, useState, koppelen op nummer met map en find, foutafhandeling en annuleren. Foto's en typen blijven lokaal.
+- Controles. npm run build geslaagd. Vite-regels gecontroleerd. Zes Chrome-scenario's met oefenantwoorden geslaagd, inclusief omgekeerde volgorde en uitval. Het echte NOVI-adres kon niet worden opgezocht. Geen gegevens online gewijzigd.
+- Open en volgende stap. Live GET /api/workshops en de drie omschrijvingen controleren. Daarna de negen citaten voorbereiden. De eerdere vragen over registratie en favorieten blijven open.
+
+- Vervolgcontrole op 15 december. Gerard meldt status 200 voor books en workshops. In WERKDOCUMENT.md, docs/api-controles.md en beide logboeken vastgelegd. De status bevestigt een geslaagde aanvraag. Nog te controleren is welke omschrijvingen NOVI levert.
+
+- Inhoudscontrole. Het gedeelde antwoord voor alle drie de workshops vergeleken met de lokale JSON en de selectie in ShopPage. Goede titels, oude omschrijvingen en dus drie lokale kaartteksten. WERKDOCUMENT.md, API-controles en beide logboeken bijgewerkt. Volgende stap is met beheerrechten de drie omschrijvingen aanpassen en opnieuw controleren.
+
+### Eerst de openbare inhoud controleren
+
+- Doel en besluit. Op verzoek alle tekstwijzigingen bij NOVI uitstellen. De vier openbare collecties eerst vergelijken. Onderscheid tussen broncode, lokaal startbestand en live gegevens besproken.
+- Gewijzigd. package.json, scripts/check-novi.js, README.md, WERKDOCUMENT.md, docs/api-controles.md en beide logboeken.
+- Controles. Boekgegevens en tekstlengtes van citaten, blogtitels, introducties en thema's lokaal gecontroleerd. De vier live GET-verzoeken vanuit deze omgeving gaven ENOTFOUND. De vergelijking apart met oefenantwoorden getest. Geen wijzigingen in de online omgeving of de website-inhoud.
+- Volgende stap. De samenvatting van npm run check:novi uit Gerards omgeving beoordelen. Daarna de inhoudelijke aanpassingen samen voorbereiden.
+
+- Vervolgcontrole. De door Gerard gedeelde uitvoer uit WebStorm bevestigt vier geslaagde leesverzoeken. Resultaten vastgelegd in WERKDOCUMENT.md, docs/api-controles.md en dit logboek. Boeken behouden. Volgende stap is de inhoud voor workshops, citaten en blogs lokaal voorbereiden, met behoud van bronvermeldingen en artikelopmaak. Geen online wijzigingen.
+
+### Lokale startconfiguratie met eigen inhoud
+
+- Doel en werk. Tien voorbeeldblogs en drie voorbeeldcitaten lokaal vervangen door vier volledige artikelen en negen citaten. Workshopteksten behouden.
+- Gewijzigd. api/rooted-startconfig.json, api/LEESMIJ.md, scripts/check-novi.js, README.md, WERKDOCUMENT.md, keuzes en beide logboeken.
+- Besluiten en leeronderwerpen. Artikeladres via slug, opmaak via Markdown, bron en vertaalstatus als aparte velden. De verplichte datum is voorlopig 25 november 2026.
+- Controles. JSON ingelezen. Typen, lengtes, unieke nummers, verwijzingen, drie boeklinks en één uitgelicht artikel gecontroleerd. Volledige artikelteksten zonder opmaak en alle citaatgegevens vergeleken met React. Rechten, accounts, boeken, documenten en favorieten vergeleken met Git. Controlecommando getest met nagebootste oude en nieuwe antwoorden.
+- Open. Geen upload. Datums bevestigen, nieuwe velden bij NOVI valideren, online gegevens daarna vergelijken en later de weergave van artikelen en citaten aansluiten.
+
+- Bevestigde projectkeuze. Afbeeldingen blijven in src/assets. Het verschil tussen een lokale afbeelding en een link in een databaserecord besproken. Het startbestand bevat geen afbeeldingsvelden. Voor deze keuze is geen PATCH nodig. Alleen keuzes-en-reflecties.md en beide logboeken bijgewerkt. Volgende stap blijft de nieuwe NOVI-configuratie controleren vóór upload.
+
+### Upload en vergelijking geslaagd
+
+- Gerard heeft het lokale startbestand geüpload en de controle uitgevoerd. De gedeelde uitvoer bevestigt HTTP 200 voor vier openbare lijsten en 19 overeenkomende items. De gemarkeerde workshops zijn het bedoelde voorbeeldaanbod.
+- In de broncode gecontroleerd dat de Shop boeken en workshops opvraagt. De homepage en Blog lezen de citaten en artikelen nog lokaal. Volgende stap is de citatencarrousel koppelen aan NOVI.
+- Bijgewerkt: WERKDOCUMENT.md, README.md, api/LEESMIJ.md, docs/api-controles.md en dit logboek. Geen nieuwe online wijzigingen door Codex.
+
+### Stap 3 - Citaten op Home
+
+- Werk. De carrousel vraagt bij openen van Home citaten op met Axios. useEffect start en annuleert het verzoek. useState bewaart de reeks en melding. Terugval per nummer houdt de negen posities stabiel.
+- Gewijzigd. src/components/quote-carousel/QuoteCarousel.jsx, vite.config.js, README.md, WERKDOCUMENT.md, API-controles, keuzes en beide logboeken.
+- Controle. Bouw en lokale Vite-regels geslaagd. Zes Chrome-scenario’s met nagebootste antwoorden geslaagd. Ook tijdens het laden bleef bladeren werken. Het directe NOVI-verzoek liep tegen de tijdslimiet aan.
+- Volgende stap. De live aanvraag op de homepage controleren en het blogoverzicht aansluiten.
+
+- Vervolgcontrole. Gerard bevestigt HTTP 200 bij quotes op Home. Het werkdocument en de API-controles zijn bijgewerkt. Volgende stap is het artikeloverzicht op Home en Blog.
+
+### Artikelen, boekdetails en afgeschermde documentinformatie
+
+- Werk. Artikellijst gedeeld tussen Home en Blog. Zoeken, themafilter, meer laden, artikeltekst en suggesties aangesloten. Boekdetails, prijs, jaar en titels bij oefenfavorieten geïntegreerd. Tarievenknop via inloggen aan documentinformatie gekoppeld. De registratiepagina bewaart de herkomst bij terugkeer naar inloggen.
+- Gewijzigd. App.jsx, HomeArticles, ArticleCard, BlogArticles, BlogPage, BlogArticlePage, ArticleText, toArticle, Blog.css, articles.js, ShopBooks, BookDetailPage, MyAccountPage, AccountPage, RatesPage, RatesBlock en bijbehorende CSS. Verder vite.config.js, package.json, scripts/check-routes.js, README, werkdocument, API-controles, keuzes en beide logboeken.
+- Besluiten en onderwerpen. Lijst delen via React Router, afzonderlijk ophalen op nummer, beperkte Markdown-opmaak, tijdelijke inlog via React Context. Echte favorieten blijven conform afspraak uit. De bestaande registratieoefening maakt geen accounts aan.
+- Controles. Bouw en twee Node-tests voor oefenfavorieten geslaagd. Browser- en verzoekcontroles met nagebootste antwoorden staan in docs/api-controles.md. Het nieuwe live controlecommando liep vast bij het eerste verzoek. Geen live gegevens gewijzigd.
+- Open. Live detailroutes en documenttoegang bevestigen. Voor verdere aansluiting zijn een ondersteunde NOVI-registratieroute, eigenaarstoegang en een werkelijk beveiligd tarievenbestand nodig.
+
+- Live vervolgcontrole op 15 december. Gerard meldt negen geslaagde controles vanuit WebStorm voor de vier artikelen, drie boeken en documentinformatie zonder en met inlog. Uitkomst vastgelegd in WERKDOCUMENT.md en docs/api-controles.md. Volgende stap is de nieuwe routes in de browser met echte gegevens doorlopen. Registratie, persoonlijke favorietenopslag en het pdf-bestand blijven open.

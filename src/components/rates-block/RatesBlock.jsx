@@ -1,28 +1,11 @@
-import {useState} from 'react';
-import Button from '../button/Button.jsx';
+import {Link} from 'react-router-dom';
 import './RatesBlock.css';
 
 function RatesBlock() {
-    const [showMessage, setShowMessage] = useState(false);
-
-    function toggleMessage() {
-        setShowMessage((visible) => !visible);
-    }
-
     return (
         <div className="rates-block">
-            <Button
-                onClick={toggleMessage}
-                aria-expanded={showMessage}
-                aria-controls="rates-message"
-                aria-describedby="rates-note"
-            >
-                Bekijk tarieven
-            </Button>
-            <p id="rates-note">Het tarievenoverzicht is beschikbaar na inloggen.</p>
-            <p id="rates-message" className="rates-message" hidden={!showMessage}>
-                Inloggen is nog in ontwikkeling.
-            </p>
+            <Link className="button" to="/tarieven" aria-describedby="rates-note">Bekijk tarieven</Link>
+            <p id="rates-note">Log in om de beschikbaarheid van het tarievenoverzicht te bekijken.</p>
         </div>
     );
 }

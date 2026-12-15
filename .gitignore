@@ -25,8 +25,8 @@ dist/
 .agents/
 /Eindopdracht Codex/
 
-# Oude plek voor oorspronkelijke opdrachtbestanden
-/ontwerp/Opdracht/
+# Ontwerpbestanden lokaal bewaren
+/ontwerp/
 
 # Persoonlijke lokale API-configuratie en sleutelbestanden
 /api/*.local.json

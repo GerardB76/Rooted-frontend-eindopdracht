@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "check:novi": "node scripts/check-novi.js",
+    "check:routes": "node scripts/check-routes.js",
     "build": "vite build",
     "preview": "vite preview"
   },

@@ -1,5 +1,6 @@
 import {Link, useOutletContext, useParams} from 'react-router-dom';
 import Button from '../../components/button/Button.jsx';
+import FavoriteStatus from '../../components/FavoriteStatus.jsx';
 import {articles} from '../../data/articles.js';
 import {bookPriceDate} from '../../data/books.js';
 import BookCover from './BookCover.jsx';
@@ -7,7 +8,7 @@ import './Shop.css';
 
 function BookDetailPage() {
     const {bookId} = useParams();
-    const {books} = useOutletContext();
+    const {books, bookNotice} = useOutletContext();
     const book = books.find((item) => item.id === bookId);
 
     if (!book) {
@@ -27,13 +28,11 @@ function BookDetailPage() {
             <div className="book-detail-layout">
                 <div className="book-detail-visual">
                     <BookCover book={book} />
-                    <Button className="book-favorite" aria-label="Bewaren als favoriet" disabled>
-                        <span aria-hidden="true">♡</span>
-                    </Button>
-                    <p className="book-favorite-note">Bewaren als favoriet kan straks na inloggen.</p>
+                    <FavoriteStatus />
                 </div>
                 <div className="book-detail-copy">
                     <h1 id="book-title">{book.title}</h1>
+                    {bookNotice && <p role="status">{bookNotice}</p>}
                     <p className="book-subtitle">{book.subtitle}</p>
                     <dl className="book-summary">
                         <div><dt>Geschreven door</dt><dd>{book.author}</dd></div>
@@ -42,6 +41,7 @@ function BookDetailPage() {
                     </dl>
                     <section className="book-detail-section" aria-labelledby="about-book">
                         <h2 id="about-book">Over dit boek</h2>
+                        <p>{book.introduction}</p>
                         {book.description.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                         <h3>Voor wie?</h3>
                         <p>{book.readership}</p>

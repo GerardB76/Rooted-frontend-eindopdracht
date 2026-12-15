@@ -15,11 +15,12 @@ export default defineConfig(({command, mode, isPreview}) => {
         define: {__NOVI_ENABLED__: noviEnabled},
         server: {
             proxy: noviEnabled ? {
-                '^/novi/api/books$': {
+                '^/novi/api/((books|blogs)(/[1-9][0-9]*)?|workshops|quotes|documents)$': {
                     ...noviProxy,
-                    rewrite: () => '/api/books',
+                    rewrite: (path) => path.replace(/^\/novi/, ''),
                     bypass(request) {
                         if (request.method !== 'GET') return false;
+                        if (request.url === '/novi/api/documents' && !request.headers.authorization) return false;
                     },
                 },
                 '^/novi/api/login$': {

@@ -1,3 +1,7 @@
+import coverDeKrachtVanHetNu from '../assets/boek-cover-de-kracht-van-het-nu.jpg';
+import coverGeweldlozeCommunicatie from '../assets/boek-cover-geweldloze-communicatie.jpg';
+import coverVonkenVanVerlangen from '../assets/boek-cover-vonken-van-verlangen.jpg';
+
 export const bookPriceDate = '24 november 2026';
 
 export const books = [
@@ -8,6 +12,7 @@ export const books = [
         author: 'Eckhart Tolle',
         subtitle: 'Gids voor een bewust en gelukkig leven',
         cover: 'sage',
+        coverImage: coverDeKrachtVanHetNu,
         introduction: 'Wat verandert er als je opmerkt wat je denkt en voelt, midden in een gewone dag? Eckhart Tolle verkent hoe je aanwezig kunt zijn bij wat er nu gebeurt. Hij introduceert ook het pijnlichaam, zijn begrip voor oude emotionele pijn die opnieuw voelbaar kan worden.',
         description: [
             'Je zit aan tafel, maar in gedachten voer je nog steeds het gesprek van vanmiddag. Of je bent alvast bezig met alles wat morgen kan misgaan. Eckhart Tolle onderzoekt hoe zulke gedachten je aandacht in beslag nemen. Hij nodigt je uit om ze op te merken en je aandacht terug te brengen naar wat je op dit moment ervaart, bijvoorbeeld je ademhaling, een lichamelijke gewaarwording of de stilte om je heen.',
@@ -36,6 +41,7 @@ export const books = [
         author: 'Marshall B. Rosenberg',
         subtitle: 'Ontwapenend, doeltreffend en verbindend',
         cover: 'sand',
+        coverImage: coverGeweldlozeCommunicatie,
         introduction: 'Hoe zeg je wat je nodig hebt als een gesprek dreigt vast te lopen? Marshall B. Rosenberg laat zien hoe je gevoelens en behoeften onder woorden brengt, een concreet verzoek doet en luistert naar wat de ander bezighoudt.',
         description: [
             'Hoe vertel je iemand wat je raakt als je eerste reactie is om een verwijt te maken? Marshall B. Rosenberg reikt vier onderdelen aan om zo’n gesprek helder te voeren. Je benoemt wat er gebeurde, wat je daarbij voelt, welke behoefte voor jou meespeelt en wat je concreet zou willen vragen. ‘Je luistert nooit’ krijgt bijvoorbeeld een andere lading als je zegt: ‘Toen je begon te praten terwijl ik nog iets vertelde, raakte ik gefrustreerd. Ik wil graag mijn verhaal kunnen afmaken. Wil je me even laten uitspreken?’',
@@ -63,6 +69,7 @@ export const books = [
         author: 'Wibe Veenbaas en Joke Goudswaard',
         subtitle: 'Systemisch werk, perspectief en praktijk',
         cover: 'green',
+        coverImage: coverVonkenVanVerlangen,
         introduction: 'Welke plek neem je in je familie in, en wat verlang je zelf? Wibe Veenbaas en Joke Goudswaard verbinden deze vragen met de praktijk van familieopstellingen. Met voorbeelden, verhalen en gedichten laten ze zien hoe je met een systemische blik naar vertrouwde relaties kunt kijken.',
         description: [
             'Binnen een familie raken we gewend aan bepaalde rollen. De een voelt snel aan dat er spanning is, de ander neemt makkelijk verantwoordelijkheid op zich. In Vonken van verlangen onderzoeken Wibe Veenbaas en Joke Goudswaard hoe je zulke vertrouwde verhoudingen kunt bekijken met een familieopstelling. Ze bespreken thema’s als de relatie tussen ouders en kinderen, schuld en schaamte, en de vraag wat iemand ten diepste verlangt. Voorbeelden uit opstellingen, verhalen en gedichten geven die thema’s een menselijke vorm.',

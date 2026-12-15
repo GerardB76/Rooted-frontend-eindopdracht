@@ -131,3 +131,47 @@ AccountForm blijft de invoer controleren. Bij inloggen roept het daarna een func
 ## Inlogstatus en Mijn account — 1 december 2026
 
 De bevestiging onder de knop gaf na een geslaagde aanvraag onvoldoende terugkoppeling. Gewoon inloggen opent nu Mijn account, zoals afgesproken in het functioneel ontwerp. Het hoofdmenu en de accountpagina lezen dezelfde sessie via `AuthContext.Provider` en `useContext`, zoals in React Fundamentals hoofdstuk 11. Het token staat in het geheugen van de app en vervalt voor de interface na een uur. Bewaren bij een volledige herlaadactie zou extra opslag of een sessie op de server vragen. Voor deze lokale versie is gekozen voor het geheugen van React zodat een nieuwe paginalaadactie een nieuwe inlog vraagt. Beide Rooted-logo’s gebruiken React Router-links om de sessie tijdens navigeren binnen de site te behouden. De doorstroom en uitlog zijn met een echt NOVI-antwoord gecontroleerd. De uurgrens is met een nagebootste tijdsprong getest.
+
+## Terug naar het boek na inloggen - 15 december 2026
+
+De link op het hartje geeft alleen de boekcode mee via React Router 7.18.7. Deze aanvulling op de les over navigatie heet `state`. Met `useLocation` leest de inlogpagina de informatie die bij deze stap in de browsergeschiedenis hoort. Dat voorkomt dat we in de gedeelde inlogstatus een eerder gekozen boek moeten onthouden en weer wissen. De pagina zoekt de code op in de bestaande boekenlijst en maakt zelf het shopadres. Zonder bekend boek opent Mijn account. De bestaande `Navigate` met `replace` vervangt het formulier in de browsergeschiedenis. Deze aanpak volgt FE-03 en het inlogdeel van FE-21. Na terugkeer blijft het hartje uitgeschakeld tot de toegang per gebruiker geregeld is.
+
+### Hartjes in het Shop-overzicht - 15 december 2026
+
+BookCover toont het hartje op beide pagina’s. Daardoor hoeft de koppeling met de inlogstatus en de boekcode maar op één plek te staan. Alleen de herhaalde omslagtekst is verborgen voor schermlezers. Elk hartje heeft een eigen toegankelijke naam met boektitel.
+
+### Beelden per Shop-item - 15 december 2026
+
+Het afbeeldingsbestand hoort bij de gegevens van het boek of de workshop. Voor boeken staat het in de lokale boekenlijst zodat `BookCover` hetzelfde bestand op de kaart en de detailpagina gebruikt. Per pagina afbeeldingen koppelen zou de boekkoppeling verdubbelen. Met `object-fit: contain` blijft de volledige omslag in het kader zichtbaar. De workshopfoto's vullen hun kader met `object-fit: cover` en een gecentreerde uitsnede. De zes koppelingen zijn in Chrome op desktop gecontroleerd.
+
+### Oefenfavorieten - 15 december 2026
+
+Gerard kiest voor NOVI als beoogde opslag. De eerdere API-test gaf beide lezerslijsten terug. Een eigen server zou de projectomvang vergroten. Daarom blijven de gegevens tijdelijk in het tabblad. Een Map koppelt elk fictief e-mailadres aan een lijst. Dit is geen toegangsbeveiliging.
+
+React Context deelt één lijst tussen overzicht, boek en account. Een nog onbekende lijst heeft waarde null. Een lege lijst na succesvol laden is een lege array. Bij een fout blijft de laatst bevestigde stand zichtbaar. Het NOVI-boeknummer bepaalt het hartje. Verwijderen gebruikt het afzonderlijke nummer van de favoriet.
+
+Aanvullend op React 8 en 11 gebruiken we de testmogelijkheid adapter uit de geïnstalleerde Axios 1.21.1 README. De adapter levert lokale antwoorden op GET, POST en DELETE. Zo kunnen we wachttijd en fouten oefenen zonder gegevens naar NOVI te sturen. De vertraging van 350 milliseconden is kunstmatig. Het oefencontract moet nog worden vergeleken met de echte eigenaarstoegang. De automatische controles gebruiken de ingebouwde testfunctie van Node zodat er geen extra pakket nodig is.
+
+### Workshops aan de Shop koppelen - 15 december 2026
+
+Alleen het Shop-overzicht gebruikt de workshops. Daarom start de aanvraag in ShopPage en niet in de gedeelde route die ook de boekdetails bedient. De Vite-doorgifte voor boeken accepteert nu ook workshops. Axios haalt de lijst op met een wachttijd van maximaal tien seconden. React annuleert het verzoek bij vertrek. De nummers 1, 2 en 3 koppelen de ontvangen titels en omschrijvingen aan de lokale foto's en typen. De volgorde van een antwoord kan wisselen. Alleen voor ontbrekende, onbruikbare of oude voorbeeldkaarten blijven de bestaande teksten staan. Het aanbod zelf blijft voorbeeldinhoud.
+
+### Opmaak en bronnen in het startbestand - 15 december 2026
+
+Het bestaande tekstveld content bevat de artikelen in Markdown. Dat behoudt de koppen, nadruk, stappen en boeklinks in één tekstveld. Platte tekst zou die opmaak verliezen. Het verwerken van deze notatie in de interface volgt bij het aansluiten van Blog. De slug bewaart het bestaande artikeladres naast het numerieke nummer. Citaten hebben een bronlink en een apart ja/nee-veld voor eigen vertalingen. Zo kan een citaat later van plaats wisselen zonder de koppeling met de bron te verliezen.
+
+### Afbeeldingen in het project bewaren - 15 december 2026
+
+Gerard kiest ervoor de boekomslagen, artikelbeelden, workshopfoto’s en logo’s in `src/assets` te houden. Voor deze vaste selectie is het eenvoudiger de bestanden samen met de website te beheren. Afbeeldingslinks in NOVI zouden het wisselen van beelden via de database mogelijk maken, maar vragen extra velden. Bij de gekozen aanpak vraagt een nieuwe afbeelding een aanpassing in het project. Voor afbeeldingen is geen PATCH-verzoek nodig. Gerard heeft vanuit de opleiding geen instructie gekregen om PATCH te gebruiken.
+
+### De negen citaten op Home - 15 december 2026
+
+Tijdens het laden blijft de bestaande carrousel bedienbaar. De API-nummers 1 tot en met 9 bepalen de plaats in de gekozen reeks. Bij een ontbrekend of ongeldig record blijft het hele lokale citaat op die plaats staan, inclusief de eigen bron en auteur. Alleen de negen gekozen posities worden getoond. De volledige carrousel verbergen tijdens het laden zou de bediening onderbreken. De bestaande timer en pauzestand blijven behouden. Een lopend verzoek wordt bij vertrek afgebroken.
+
+### Artikelen en boekdetails uit NOVI - 15 december 2026
+
+De gedeelde React Router-route geeft de artikellijst via Outlet door aan Home, Blog en de detailpagina voor suggesties. Daardoor hoeven Home en Blog de lijst bij doorklikken niet elk op te halen. Op het detail vraagt Rooted de tekst per nummer op en vergelijkt nummer en slug. Het lijstresultaat of de lokale artikeltekst blijft beschikbaar bij een fout. De thema’s volgen de vier actuele artikelen. De voorlopige datums zijn gelijk, daarom bepaalt bij gelijke datum het nummer de volgorde.
+
+Een klein React-onderdeel herkent de gebruikte Markdown voor koppen, stappen, citaten, nadruk en interne boeklinks. Dit is een aanvulling op de lesstof, omdat de database gewone tekst teruggeeft. Het onderdeel maakt React-elementen en voert geen meegeleverde HTML uit. Het ondersteunt alleen de huidige opmaak. Een volledig Markdown-pakket zou meer soorten opmaak ondersteunen.
+
+Shop en Mijn account gebruiken dezelfde boekgegevens. Een directe boeklink vraagt het betreffende nummer op. Bij een al geladen volledige lijst is een extra verzoek overbodig. De tarievenpagina vraagt pas na inloggen de documentinformatie op. Een openbare bestandslink is niet toegevoegd omdat de toegang tot de pdf zelf nog geregeld moet worden.

@@ -1,6 +1,6 @@
 # Rooted — eerste API-configuratie
 
-Bijgewerkt: 1 december 2026. De eerste oefenopzet is eerder door Gerard in Swagger gebruikt. De uitgevoerde API-controles staan in [het controleoverzicht](../docs/api-controles.md). Het lokale bestand bevat inmiddels de drie gekozen Shop-boeken. Deze nieuwe boekgegevens zijn nog niet naar NOVI gestuurd. Registratie, afscherming van eigen favorieten en de feitelijke PDF-opslag zijn nog niet afgerond.
+Bijgewerkt op 15 december 2026. Gerard heeft de configuratie geüpload. De vier openbare lijsten kwamen bij controle op 15 december overeen met het startbestand, inclusief de nieuwe velden. Zie [API-controles](../docs/api-controles.md).
 
 Uploadbestand: [rooted-startconfig.json](rooted-startconfig.json).
 
@@ -18,22 +18,22 @@ Dit bestand bevat geen project-ID, persoonlijke inloggegevens of echte klantgege
 
 | Collectie | Startinhoud | Bedoeling |
 | --- | --- | --- |
-| `blogs` | 10 voorbeeldartikelen, verdeeld over de vier afgesproken thema’s | Overzicht, zoeken, themafilter, datumsortering, gerelateerde artikelen en Meer artikelen testen. |
+| `blogs` | 4 volledige Rooted-artikelen | Overzicht, detail, zoeken en themafilter. Meer artikelen laden vraagt later extra inhoud. |
 | `books` | 3 gekozen boeken uit de Shop met de nummers 1, 2 en 3 | De Shop haalt titel, auteur en korte omschrijving uit deze gegevens. |
-| `quotes` | 3 als AI-voorbeeldtekst gemarkeerde teksten | Carrousel testen; geen citaten van echte personen. |
+| `quotes` | 9 gekozen citaten | In de volgorde van de homepage, met bron en vertaalvermelding. |
 | `workshops` | 3 voorbeelden met de titels uit het Shopconcept | Openbare informatie tonen; geen bestellen of aanmelden. |
 | `documents` | 1 voorbeeldrecord voor tarieven, nog zonder bestand | Afgeschermde documentinformatie testen. Er is nog geen werkende PDF-download. |
 | `favorites` | 1 favoriet per lezer | Koppeling tussen gebruiker en boek en later de toegangsregels testen. |
 
 De homepage-dienstnamen blijven **Individuele begeleiding, Familieopstellingen en Workshops**. Dat zijn de drie algemene dienstenblokken; de items in `workshops` zijn het afzonderlijke voorbeeldaanbod in de Shop. Er is geen extra dienstenpagina of dienstenbeheerfunctie toegevoegd.
 
-De eerste drie blogtitels en de boek-/workshoptitels komen uit onze bestaande concepten. De aanvullende blogteksten, andere titels en quotevoorbeelden zijn door Codex geschreven oefeninhoud. Ze geven geen persoonlijke ervaringen of definitieve inhoud van Gerard weer.
+Het veld `source` bevat de bronlink. Bij zeven citaten betekent `translated: true` dat het om een eigen vertaling gaat. De drie workshopbeschrijvingen volgen de Shop. Het aanbod blijft een voorbeeld.
 
 ### Zo hangen gegevens samen
 
 Een favoriet met `userId: 2` en `bookId: 1` verbindt de eerste lezer met boek 1. De titel en beschrijving staan alleen bij het boek; ze worden niet gekopieerd naar de favoriet.
 
-`isFeatured: true` staat bij precies één blog: Het grotere geheel zien (ID 1). Home en het ongefilterde blogoverzicht kunnen daarmee hetzelfde uitgelichte artikel kiezen. De andere artikelen worden op datum gesorteerd. Deze gegevens maken de werking mogelijk; de React-functies zelf bestaan nog niet.
+Het artikel over het pijnlichaam (ID 1) is uitgelicht. Het veld `slug` bevat het bestaande laatste deel van het artikeladres, bijvoorbeeld `pijnlichaam`. De volledige tekst in `content` gebruikt Markdown voor koppen, nadruk, lijsten, citaten en links. De website gebruikt voorlopig de lokale artikelen. Voor de API-weergave moet de opmaak nog worden verwerkt. Alle vier de datums zijn voorlopig 25 november 2026 om het verplichte datumveld te vullen. Bevestig de publicatiedatums voor sorteren op datum.
 
 `isExample: true` betekent dat inhoud voorlopig is. De latere website moet dat herkenbaar tonen. Deze markering vervangt geen toegangsregel.
 
@@ -70,7 +70,7 @@ Er is nog geen extra profielcollectie voor voornaam/achternaam. Die voegen we pa
 1. Open de [NOVI-homepagina](https://novi-backend-api-wgsgz.ondigitalocean.app/).
 2. Vul daar je eigen project-ID in.
 3. Selecteer **alleen** `rooted-startconfig.json` uit deze map en upload het bestand.
-4. Lees de melding. De vereenvoudigde configuratie is lokaal gecontroleerd. De bevestiging van NOVI volgt bij het uploaden.
+4. Lees de melding. Controleer na een geslaagde upload de vier openbare lijsten met npm run check:novi.
 5. Open na een succesvolle upload de aangeboden Swagger UI. Dat is de testpagina waarop de beschikbare API-verzoeken staan.
 
 Je hoeft het project-ID niet in dit bestand te zetten. Het wordt apart meegestuurd bij aanvragen. Volgens Overview wordt de database dagelijks geleegd; bewaar dit bestand om de startgegevens opnieuw te kunnen laden. Opnieuw uploaden behandelen we als opnieuw vullen: testgegevens die je na de vorige upload hebt gewijzigd of toegevoegd kunnen daarbij verloren gaan; de precieze uploadwerking moet nog worden gecontroleerd.
@@ -81,7 +81,7 @@ Wil je in een gevuld project alleen de boeken aanpassen, werk dan in Swagger de 
 
 Gebruik deze lijst om controles te plannen of te herhalen. De al uitgevoerde controles en hun precieze bewijs staan in [docs/api-controles.md](../docs/api-controles.md); onderstaande lijst is geen aanvullende claim dat alles geslaagd is:
 
-1. Zonder inloggen de bloglijst ophalen: verwacht tien artikelen.
+1. Na het laden van deze versie zonder inloggen vier artikelen en negen citaten controleren met `npm run check:novi`.
 2. Met lezer 1 inloggen via `POST /api/login` en de e-mail, rollen en het token in het echte antwoord bekijken. Volgens Gerard bevat dit antwoord geen gebruikers-ID; die dus niet als bevestigd responsveld aannemen.
 3. Dezelfde controle met lezer 2; daarna eigen favorieten en afscherming tegen lezen/toevoegen/verwijderen voor een andere eigenaar testen.
 4. Documentinformatie proberen zonder en met inlog. De PDF zelf kan nog niet getest worden.

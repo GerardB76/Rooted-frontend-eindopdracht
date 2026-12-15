@@ -10,7 +10,7 @@ Rooted is een webapplicatie in ontwikkeling over systemisch werk. De homepage in
 
 ## Projectidee
 
-De vier uitgewerkte kernfunctionaliteiten zijn registratie/inloggen, blogs vinden en lezen, boeken bekijken en favoriete boeken beheren. Tarieven downloaden blijft een aanvullende functie. De basis gebruikt JavaScript, React en Vite met eigen CSS. React Router regelt Home, Blog en Shop, met een eigen webadres voor elk artikel en boek. De lokale ontwikkelversie haalt boeken op en controleert inloggegevens bij NOVI via Axios. Na succesvolle inlog opent Mijn account en deelt React Context de inlogstatus met het hoofdmenu. Registreren gebruikt lokale invoercontrole.
+De vier uitgewerkte kernfunctionaliteiten zijn registratie/inloggen, blogs vinden en lezen, boeken bekijken en favoriete boeken beheren. Tarieven downloaden blijft een aanvullende functie. De basis gebruikt JavaScript, React en Vite met eigen CSS. React Router regelt Home, Blog en Shop, met een eigen webadres voor elk artikel en boek. De lokale ontwikkelversie vraagt boeken, artikelen, workshops, citaten en na inloggen tariefinformatie op en controleert inloggegevens bij NOVI via Axios. Na gewone inlog opent Mijn account en deelt React Context de inlogstatus met het hoofdmenu. Registreren gebruikt lokale invoercontrole.
 
 ## Wegwijzer
 
@@ -71,3 +71,34 @@ De definitieve installatiehandleiding krijgt later onder andere een screenshot, 
 
 - [Twee kopjes koffie, shche_ team](https://unsplash.com/photos/two-cups-of-coffee-on-a-table-Z5Xq4egaTGo), Unsplash.
 - [Telefoon en koffie op een houten tafel, Karolina Grabowska](https://www.pexels.com/photo/mobile-phone-apple-coffee-on-the-wooden-table-6455/), Pexels.
+
+### Favorieten uitproberen met oefengegevens
+
+Start met `npm run dev` en gebruik een NOVI-oefenaccount. Klik uitgelogd op een hartje, log in en klik op de boekpagina opnieuw om te bewaren. Controleer het gevulde hartje in de Shop. Open Mijn account en klik op de titel om het boek terug te zien. Verwijderen kan via het gevulde hartje en via Mijn account.
+
+De favorieten gebruiken lokale Axios-oefenantwoorden. De lijst hoort bij het oefenaccount in dit tabblad. Uitloggen en opnieuw inloggen in hetzelfde tabblad behoudt de lijst. Vernieuwen of sluiten wist alle oefenlijsten. Gebruik uitsluitend fictieve gegevens. NOVI ontvangt geen favorietenverzoeken. Voor de echte koppeling staat de vereiste controle in docs/api-controles.md.
+
+De oefenopslag is afzonderlijk te testen met `node --test tests/favorites.test.js`.
+
+### Workshops controleren
+
+Open de Shop met `npm run dev` en een ingesteld project-ID. In de netwerkweergave van de browser zie je `GET /novi/api/workshops`. Vite geeft dat door aan `/api/workshops`. Een bezoeker hoeft hiervoor niet in te loggen. Vergelijk bij status 200 de drie omschrijvingen met de collectie workshops in `api/rooted-startconfig.json`. De foto's en het type blijven lokaal. De Shop meldt het als de oude voorbeeldteksten of ontbrekende gegevens worden vervangen door lokale teksten. Het aanpassen van het lokale startbestand wijzigt bestaande NOVI-gegevens niet.
+
+### Openbare NOVI-gegevens vergelijken
+
+Voer `npm run check:novi` uit in een terminal in de projectmap met de bestaande .env.local. De website hoeft hiervoor niet te draaien. Deze controle leest alleen boeken, workshops, citaten en blogs en vergelijkt ze op nummer met het lokale startbestand. Het lokale bestand bevat vier volledige artikelen en negen gekozen citaten. Na de upload op 15 december 2026 kwamen alle 19 openbare items overeen. De extra regel bij citaten vergelijkt met de homepage. ENOTFOUND betekent dat de computer het serveradres niet kon vinden. Er is dan geen inhoudelijke vergelijking gemaakt.
+
+### Citaten op Home controleren
+
+Start met `npm run dev` en het ingestelde project-ID. Open in Chrome via F12 de tab Network, kies Fetch/XHR en vernieuw Home. Controleer de aanvraag `/novi/api/quotes` op status 200 en negen citaten onder Response. Controleer ook dat de laadmelding verdwijnt zonder waarschuwing. Bij ontbrekende of onbruikbare gegevens gebruikt de carrousel de lokale versie van het betreffende citaat. Bij een netwerkfout blijven alle lokale citaten beschikbaar. De productieversie gebruikt voorlopig de lokale lijst.
+
+### Artikelen, boeken en tarieven controleren
+
+De NOVI-doorgifte werkt tijdens `npm run dev` met een ingesteld project-ID. De productieversie gebruikt lokale inhoud en heeft nog geen eigen doorgifte voor inloggen of afgeschermde documenten.
+
+- Open Home en kies Alle artikelen. Beide pagina’s delen de lijst van `GET /api/blogs`. Zoek met Enter op een deel van de titel of introductie. Een themakeuze wist de zoekopdracht. Met vier artikelen is de knop voor meer resultaten verborgen.
+- Open een artikel. Rooted gebruikt `GET /api/blogs/{id}` voor de volledige tekst. De artikeladressen en afbeeldingen blijven lokaal gekoppeld via de slug. De pagina ondersteunt de opmaak van de vier huidige artikelen.
+- Ga vanuit een artikel naar het boek of open een boekadres rechtstreeks. Rooted vraagt één boek op via `GET /api/books/{id}`. Na doorklikken vanuit een volledig geladen Shop kan Rooted de lijst hergebruiken. NOVI levert titel, auteur, introductie, prijs en uitgavejaar. De uitgebreide bespreking, omslag, ISBN en overige uitgeversgegevens blijven lokaal.
+- Kies Bekijk tarieven op Home. Na inloggen opent `/tarieven`. De pagina vraagt met het inlogtoken `GET /api/documents` op. Het huidige voorbeeldrecord bevat alleen de documenttitel en kenmerken. Er is nog geen pdf om te downloaden.
+
+Gebruik `npm run check:routes` in een aparte terminal om de vier artikel- en drie boekdetails met de startgegevens te vergelijken. De controle verwacht een weigering voor documenten zonder inlog. Daarna logt hij eenmalig in met het fictieve account Lezer 1 uit het startbestand om de documentinformatie te lezen. Het commando wijzigt geen records en toont geen inloggegevens. Het stopt bij een verbindingsfout. Gebruik `npm run check:novi` voor de vier openbare lijsten.

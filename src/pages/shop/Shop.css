@@ -54,15 +54,6 @@
     width: 220px;
     height: 164px;
     object-fit: cover;
-    object-position: 50% 45%;
-}
-
-.workshop-secondary .workshop-photo {
-    object-position: 20% 45%;
-}
-
-.workshop-secondary .workshop-card:last-child .workshop-photo {
-    object-position: 80% 50%;
 }
 
 .workshop-copy {
@@ -130,6 +121,7 @@
 }
 
 .book-cover-area {
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -141,45 +133,19 @@
 }
 
 .book-cover {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: var(--space-sm);
+    display: block;
     width: 153px;
     max-width: 100%;
-    min-height: 225px;
-    padding: var(--space-md);
-    background-color: #c4d1ba;
-    box-shadow: 5px 7px #a8b7a2;
-    color: var(--color-green);
-    font: 22px/1.2 var(--font-heading);
-    overflow-wrap: break-word;
-}
-
-.book-cover span {
-    font: 13px/1.4 var(--font-body);
-}
-
-.book-cover strong {
-    font-weight: normal;
+    height: 225px;
+    object-fit: contain;
 }
 
 .book-cover-area-sand {
     background-color: #e8dfd1;
 }
 
-.book-cover-area-sand .book-cover {
-    background-color: #d8c6af;
-    box-shadow: 5px 7px #bcad9a;
-}
-
 .book-cover-area-green {
     background-color: #dce2d5;
-}
-
-.book-cover-area-green .book-cover {
-    background-color: #b2c2ab;
-    box-shadow: 5px 7px #99aa94;
 }
 
 .shop-price {
@@ -204,7 +170,6 @@
 }
 
 .book-detail-visual {
-    position: relative;
     flex: 1;
     min-width: 0;
 }
@@ -217,8 +182,7 @@
 
 .book-detail-visual .book-cover {
     width: 180px;
-    min-height: 270px;
-    text-align: center;
+    height: 270px;
 }
 
 .book-favorite.button {
@@ -230,13 +194,14 @@
     padding: 0;
     border-radius: 50%;
     background-color: var(--color-warm-white);
+    color: var(--color-green);
     font-size: 24px;
 }
 
-.book-favorite-note {
-    margin-bottom: 0;
-    color: var(--color-text-secondary);
-    font-size: 14px;
+.book-favorite:enabled:hover,
+a.book-favorite:hover {
+    background-color: var(--color-green);
+    color: var(--color-warm-white);
 }
 
 .book-detail-copy {
@@ -304,6 +269,12 @@
 
 .book-order .shop-price {
     font: 25px/1.4 var(--font-heading);
+}
+
+@media (min-width: 701px) and (max-width: 1000px), (max-width: 340px) {
+    .shop-book-card .book-cover-area {
+        padding-top: 72px;
+    }
 }
 
 @media (max-width: 1000px) {
