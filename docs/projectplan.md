@@ -198,3 +198,7 @@ De ontwikkelversie gebruikt POST /api/users onder Users en aansluitend POST /api
 ## Favorieten — 21 december 2026
 
 Gerard kiest voor optie B binnen de onderwijsomgeving. De website gebruikt het gebruikersnummer uit de inlog voor GET /api/users/{id}/favorites, POST /api/favorites voor toevoegen en DELETE /api/favorites/{id} voor verwijderen. Alle drie zijn live getest met fictieve accounts. De algemene lijst blijft een bekende beperking voor NFE-04. Neem deze beperking en de gewenste servercontrole op in de verantwoording. De [controle en de vraag aan NOVI](api-controles.md) blijven beschikbaar voor later.
+
+## Tarieven - 21 december 2026
+
+De aanvullende download draait tijdens `npm run dev`. De lokale server vraagt bij NOVI toegang tot de documentenlijst en levert de apart bewaarde voorbeeld-pdf. Bij oplevering de servercode, handleiding, het NOVI-startbestand en de lokale pdf meenemen. Het leesvenster nog handmatig controleren.

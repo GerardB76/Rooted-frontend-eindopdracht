@@ -1432,3 +1432,27 @@ Gerard vraagt de gebouwde voortgang naar GitHub te sturen. Geselecteerd voor het
 - Volgende stap. Na de push controleren of de werkmap schoon is en de nieuwe commits op GitHub staan. Codex heeft geen bestanden klaargezet, geen commits gemaakt en niets gepubliceerd.
 
 - Vervolg op verzoek van Gerard. Korte variant voor Git Bash en PowerShell 7 toegelicht. Met && gaat de volgende opdracht alleen door als de vorige slaagt. Deze variant bundelt alle wijzigingen in één commit. Lokale Git-status, uitsluiting van .env.local en PowerShell-versie gecontroleerd. Alleen beide logboeken aangevuld. De back-up en controle blijven open.
+
+### Back-up bevestigd en artikel- en boeklinks gecontroleerd
+
+- Doel en werk. GitHub gecontroleerd en de route van blogoverzicht naar artikel, boek en terug onderzocht. Op GitHub en lokaal staat 46553cc op codex/react-basis. Negen commits in de geschiedenis, vijf voor op main. De werkmap was bij aanvang schoon.
+- Gewijzigd. WERKDOCUMENT.md en beide logboeken. Tijdelijke testbestanden onder tmp/controle-blogroute-20261221 blijven buiten Git. Geen wijzigingen aan de applicatie en geen nieuwe commit of push.
+- Besluit en leeronderwerp. Eerst de bestemmingen van de links controleren. Een React-pagina kan ook zonder browser als HTML worden opgebouwd. Zo zijn de webadressen te controleren, maar het laden via NOVI en de opmaak vragen een aparte proef.
+- Controles. Bouw en tien bestaande Node-tests geslaagd. In de lokaal opgebouwde HTML de vier artikelen gecontroleerd met de lokale tekst en met de bloggegevens uit het startbestand. Drie links naar het juiste boek met teruglink, geen boeklink in de brief. Ook de meldingen voor onbekend artikel, boek en pagina gevonden. Geen livegegevens gebruikt voor deze routecontrole.
+- Open en volgende stap. De testserver startte, maar de browser bereikte localhost en 127.0.0.1 niet. De terminal kon de NOVI-hostnaam niet vinden en de browser blokkeerde lokale bestanden. Test via npm run dev met NOVI op breed en smal scherm. Begin bij Blog, kies het artikel over zorgen voor je ouders, open Vonken van verlangen, vernieuw en keer via Verder lezen op Rooted terug naar het artikel.
+
+### Blogroute bevestigd en tarieven-pdf toegevoegd
+
+- Doel en werk. Gerard bevestigde de route naar Vonken van verlangen en terug. De lokale site was daarna bereikbaar. Na opnieuw opbouwen van de Vite-bestanden werkten Blog en Tarieven. Voorbeeld-pdf gemaakt met logo, bosfoto en de twee FAQ-tarieven. Bekijken en downloaden bereikbaar via Home en Mijn account.
+- Bestanden. .gitignore, vite.config.js, server/ratesPdf.js, tests/rates.test.js, src/components/rates-block/RatesBlock.jsx, src/pages/account/Account.css, MyAccountPage.jsx en RatesPage.jsx, README.md, api/LEESMIJ.md, WERKDOCUMENT.md en in docs de API-controles, het functioneel ontwerp, projectplan, keuzes en beide logboeken. private/rooted-tarieven.pdf blijft buiten Git.
+- Besluit en leeronderwerpen. NOVI controleert de toegang per aanvraag. Vite geeft daarna de pdf door. Verschil tussen toegang tot een pagina en een bestand, inlogbewijs, een tijdelijke bestandslink en opruimen bij vertrek. De FAQ-bedragen blijven openbaar.
+- Controle. PDF-inhoud en opmaak, bouw, vijftien Node-tests en Git-uitsluiting. Browser met NOVI en fictieve Lezer 1, download vergeleken met origineel, smal scherm, accountlink, verversen en geweigerde directe aanvraag. Zie api-controles.md. Geen commit of push.
+- Open en volgende stap. Test de leesknop in een gewone browser. De testbrowser blokkeerde het nieuwe pdf-tabblad. Neem de pdf apart mee voor de docent. Daarna Git-werklijn en pull request voor de tarievenfunctie voorbereiden.
+
+### Oude tarievenmelding in Chrome
+
+- Doel en controle. Op localhost:5173/tarieven stond bij Gerard nog de tekst uit de vorige versie. De huidige broncode bevat die melding niet en de lokale pdf is aanwezig. Na vernieuwen zonder de opgeslagen browserversie verscheen in Chrome de inloguitleg voor tarieven. In een aparte testsessie op hetzelfde adres verschenen na inloggen met Lezer 1 beide pdf-knoppen.
+- Besluit en leeronderwerp. Een al geopend tabblad kan oude programmacode blijven tonen. Bij verversen eindigt de Rooted-sessie. Alleen beide logboeken aangevuld, geen codewijziging.
+- Volgende stap. Gerard logt in het vernieuwde tabblad opnieuw in en controleert de leesknop.
+
+- Vervolg. Het origineel in private/rooted-tarieven.pdf en de testkopie in Downloads zijn aanwezig. Met git check-ignore bevestigd dat de projectmap private buiten Git blijft. Alleen beide logboeken aangevuld. De pdf apart meenemen bij de oplevering.

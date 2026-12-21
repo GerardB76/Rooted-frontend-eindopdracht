@@ -113,6 +113,16 @@ De NOVI-doorgifte werkt tijdens `npm run dev` met een ingesteld project-ID. De p
 - Open Home en kies Alle artikelen. Beide pagina’s delen de lijst van `GET /api/blogs`. Zoek met Enter op een deel van de titel of introductie. Een themakeuze wist de zoekopdracht. Met vier artikelen is de knop voor meer resultaten verborgen.
 - Open een artikel. Rooted gebruikt `GET /api/blogs/{id}` voor de volledige tekst. De artikeladressen en afbeeldingen blijven lokaal gekoppeld via de slug. De pagina ondersteunt de opmaak van de vier huidige artikelen.
 - Ga vanuit een artikel naar het boek of open een boekadres rechtstreeks. Rooted vraagt één boek op via `GET /api/books/{id}`. Na doorklikken vanuit een volledig geladen Shop kan Rooted de lijst hergebruiken. NOVI levert titel, auteur, introductie, prijs en uitgavejaar. De uitgebreide bespreking, omslag, ISBN en overige uitgeversgegevens blijven lokaal.
-- Kies Bekijk tarieven op Home. Na inloggen opent `/tarieven`. De pagina vraagt met het inlogtoken `GET /api/documents` op. Het huidige voorbeeldrecord bevat alleen de documenttitel en kenmerken. Er is nog geen pdf om te downloaden.
+- Kies **Bekijk tarieven** op Home of volg de tarievenlink in **Mijn account**. Na inloggen opent `/tarieven`. Kies **Bekijk pdf in nieuw tabblad** of **Download pdf**.
 
 Gebruik `npm run check:routes` in een aparte terminal om de vier artikel- en drie boekdetails met de startgegevens te vergelijken. De controle verwacht een weigering voor documenten zonder inlog. Daarna logt hij eenmalig in met het fictieve account Lezer 1 uit het startbestand om de documentinformatie te lezen. Het commando wijzigt geen records en toont geen inloggegevens. Het stopt bij een verbindingsfout. Gebruik `npm run check:novi` voor de vier openbare lijsten.
+
+### Tarieven-pdf installeren en testen
+
+1. Gebruik het NOVI-project uit de installatie hierboven. Het eerste record van `documents` moet een pdf zijn met `onlyForCustomers: true`. Het bestaande startbestand voldoet. De voorbeeldtitel bij NOVI is nog een oude aanduiding.
+2. Plaats de apart meegeleverde pdf in de map `private` naast `src`, met de naam `rooted-tarieven.pdf`. Deze map blijft buiten Git. Zonder bestand toont de pagina na inloggen een melding.
+3. Start `npm run dev`. De servercode in `server/ratesPdf.js` draait mee met Vite. Hiervoor is geen tweede installatie nodig. De statische bouwversie biedt deze download niet.
+4. Open uitgelogd `/tarieven` en log in met een oefenaccount. Controleer de twee knoppen en de link vanuit Mijn account. Na verversen is opnieuw inloggen nodig.
+5. Open rechtstreeks `/api/tarieven.pdf` in de adresbalk. Zonder inlogbewijs in de aanvraag verwacht je een weigering (401). Ook `/private/rooted-tarieven.pdf` mag het bestand niet tonen. Voer `node --test tests/rates.test.js` uit voor lokale controles met nagebootste NOVI-antwoorden.
+
+De pagina stuurt het inlogbewijs mee naar de lokale server. Die vraagt NOVI om de documentenlijst en leest de pdf alleen na toestemming voor het juiste document. De bedragen zijn de openbare voorbeeldtarieven uit de FAQ. De download is afgeschermd. Een al opgeslagen kopie blijft op het apparaat van de lezer.

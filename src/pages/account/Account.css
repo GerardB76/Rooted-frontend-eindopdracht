@@ -1,6 +1,14 @@
+.account-rates,
 .account-favorites {
     max-width: 700px;
     margin-top: var(--space-2xl);
+}
+
+.rates-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
 }
 
 .account-favorites ul {

@@ -55,6 +55,10 @@ function MyAccountPage() {
                     )}
                     <Link to="/shop#boeken">Bekijk boeken in de Shop</Link>
                 </section>
+                <section className="account-rates" aria-labelledby="account-rates-title">
+                    <h2 id="account-rates-title">Tarieven</h2>
+                    <Link to="/tarieven">Bekijk of download het tarievenoverzicht</Link>
+                </section>
             </div>
         </section>
     );

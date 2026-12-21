@@ -134,3 +134,10 @@ De eerdere leesproef is gevolgd door een koppeling op verzoek van Gerard. Het ve
 Alleen de drie tijdens de test toegevoegde favorieten zijn verwijderd. Geen wijzigingen aan de startfavorieten. De algemene leesroute blijft te ruim toegankelijk. Geen test van het wijzigen van andermans records. De projectkeuze geldt voor fictieve gegevens. Een reset van NOVI kan wijzigingen wissen.
 
 Lokale controles met nagebootste antwoorden omvatten onder meer een onverwachte eigenaar, een afwijkend favorietnummer, annuleren, opnieuw bewaren en een ontbrekende bevestiging. De bouw en alle tien tests voor registratie en favorieten slaagden.
+
+## Blogroute en tarieven-pdf - 21 december 2026
+
+- Gerard bevestigde de route van Blog via het artikel over zorgen voor je ouders naar Vonken van verlangen en terug. Daarna in de browser herhaald, inclusief een smalle weergave, vernieuwen op de boekpagina en teruglink. Geen afzonderlijke netwerkcodes van de blogroute vastgelegd.
+- Uitgelogd opent /tarieven het inlogformulier. Met Lezer 1 en de echte NOVI-koppeling kwamen de twee links beschikbaar. De download was byte voor byte gelijk aan de lokale pdf volgens de bestandscontrolesom. De tarievenlink vanuit Mijn account werkte, ook bij 390 px past de pagina. Na verversen verscheen het inlogformulier weer.
+- Een rechtstreeks bezoek aan /api/tarieven.pdf gaf een HTTP-fout zonder document. De specifieke status 401 is lokaal getest. De bestandscontrole van Vite weigerde private/rooted-tarieven.pdf en .env.local en stond src/App.jsx toe. In de bouwmap stond geen pdf.
+- Nagebootste antwoorden voor geweigerde toegang, serverfout, verkeerd document en toestemming getest. De testbrowser blokkeerde het openen van het tijdelijke pdf-adres in een nieuw tabblad. Deze leesknop nog handmatig testen. Geen productieomgeving getest.

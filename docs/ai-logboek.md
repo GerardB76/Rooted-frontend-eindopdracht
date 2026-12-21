@@ -2938,3 +2938,43 @@ kan het ook met een kortere command?
 ```
 
 Toepassing: een enkele regel voor de back-up met alle wijzigingen in één commit voorgesteld.
+
+## 21 december 2026 - Verder na de back-up
+
+Tool: Codex met Git, GitHub in de browser en lokale projectbestanden. Letterlijke gebruikersprompt:
+
+```text
+okee, de back-up is gemaakt. Laten we door gaan
+```
+
+Toepassing: de back-up bevestigd en de route van Blog naar de boeken lokaal gecontroleerd. De livecontrole in de browser staat nog open.
+
+## 21 december 2026 - Blogroute bevestigd en verder met tarieven
+
+Tool: Codex met lokale projectbestanden, browser en NOVI. Letterlijke gebruikersprompt:
+
+```text
+ja dat lukt
+```
+
+Toepassing: bevestiging van de route naar Vonken van verlangen genoteerd. Daarna de geplande aanvullende pdf-functie gebouwd met de bestaande voorbeeldtarieven en de download getest.
+
+## 21 december 2026 - Oude tarievenmelding in Chrome
+
+Tool: Codex met lokale projectbestanden en browser. Letterlijke gebruikersprompt:
+
+```text
+hij zegt bij mij dat het pdf-bestand nog niet beschikbaar is
+```
+
+Toepassing: de oude melding in Chrome herkend, het tabblad vernieuwd en apart met het oefenaccount gecontroleerd of beide pdf-knoppen verschijnen.
+
+## 21 december 2026 - Opslagplaats tarieven-pdf
+
+Tool: Codex met lokale projectbestanden en Git. Letterlijke gebruikersprompt:
+
+```text
+ja mooi, waar is die pdf nu opgeslagen?
+```
+
+Toepassing: locatie van het origineel en van de testdownload gecontroleerd en de uitsluiting uit Git toegelicht.

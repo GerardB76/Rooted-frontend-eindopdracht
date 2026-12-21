@@ -15,6 +15,9 @@ dist/
 # Inleverpakketten apart van de openbare broncode bewaren
 /oplevering/
 
+# De docent ontvangt de tarieven-pdf apart bij de lokale installatie.
+/private/
+
 # Tijdelijke werkbestanden
 /tmp/
 ~$*

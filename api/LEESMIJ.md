@@ -22,7 +22,7 @@ Dit bestand bevat geen project-ID, persoonlijke inloggegevens of echte klantgege
 | `books` | 3 gekozen boeken uit de Shop met de nummers 1, 2 en 3 | De Shop haalt titel, auteur en korte omschrijving uit deze gegevens. |
 | `quotes` | 9 gekozen citaten | In de volgorde van de homepage, met bron en vertaalvermelding. |
 | `workshops` | 3 voorbeelden met de titels uit het Shopconcept | Openbare informatie tonen; geen bestellen of aanmelden. |
-| `documents` | 1 voorbeeldrecord voor tarieven, nog zonder bestand | Afgeschermde documentinformatie testen. Er is nog geen werkende PDF-download. |
+| `documents` | 1 voorbeeldrecord voor tarieven, nog zonder bestand | Afgeschermde documentinformatie testen. De ontwikkelserver levert de lokale pdf na controle bij NOVI. |
 | `favorites` | 1 favoriet per lezer | Koppeling tussen gebruiker en boek en later de toegangsregels testen. |
 
 De homepage-dienstnamen blijven **Individuele begeleiding, Familieopstellingen en Workshops**. Dat zijn de drie algemene dienstenblokken; de items in `workshops` zijn het afzonderlijke voorbeeldaanbod in de Shop. Er is geen extra dienstenpagina of dienstenbeheerfunctie toegevoegd.
@@ -61,7 +61,7 @@ Ook het voorkomen van dubbele favorieten moet nog worden uitgewerkt; de JSON leg
 
 Het startbestand bevat alleen velden die de huidige gegevens gebruiken. De optionele afbeeldingsvelden voor blogs, boeken en workshops en het ongebruikte prijsveld voor workshops zijn uit de configuratie gehaald. De verplichte boekenprijs blijft onderdeel van de boekgegevens.
 
-De documentcollectie bevat voorlopig de informatie over het tarievenoverzicht. Het veld voor de bestandslink is uitgesteld tot de PDF-opslag is geregeld. `onlyForCustomers: true` beschrijft onze bedoeling. De bescherming van de PDF hangt af van de API-rechten en de bestandsopslag.
+De documentcollectie bevat alleen kenmerken. De oorspronkelijke voorbeeldtitel is behouden voor de bestaande NOVI-controles. De ontwikkelserver controleert de documentenlijst met het inlogbewijs van de lezer en levert daarna de apart meegeleverde pdf. Zie [installatie](../README.md#tarieven-pdf-installeren-en-testen).
 
 Er is nog geen extra profielcollectie voor voornaam/achternaam. Die voegen we pas toe wanneer de registratieondersteuning en de noodzakelijke gegevens zijn gecontroleerd. Authenticatiegegevens worden niet nagemaakt in een eigen collectie.
 
@@ -84,7 +84,7 @@ Gebruik deze lijst om controles te plannen of te herhalen. De al uitgevoerde con
 1. Na het laden van deze versie zonder inloggen vier artikelen en negen citaten controleren met `npm run check:novi`.
 2. Met lezer 1 inloggen via `POST /api/login` en de e-mail, rollen en het token in het echte antwoord bekijken. Volgens Gerard bevat dit antwoord geen gebruikers-ID; die dus niet als bevestigd responsveld aannemen.
 3. Dezelfde controle met lezer 2; daarna eigen favorieten en afscherming tegen lezen/toevoegen/verwijderen voor een andere eigenaar testen.
-4. Documentinformatie proberen zonder en met inlog. De PDF zelf kan nog niet getest worden.
+4. Documentinformatie proberen zonder en met inlog. Test de pdf via de tarievenpagina in de ontwikkelversie.
 5. In de gegenereerde API zoeken naar ondersteunde bezoekersregistratie; automatisch inloggen blijft daarvan afhankelijk.
 
 ## Wat is lokaal gecontroleerd?

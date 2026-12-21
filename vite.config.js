@@ -1,5 +1,6 @@
 import {defineConfig, loadEnv} from 'vite';
 import react from '@vitejs/plugin-react';
+import {ratesPdf} from './server/ratesPdf.js';
 
 export default defineConfig(({command, mode, isPreview}) => {
     const projectId = loadEnv(mode, process.cwd(), 'NOVI_').NOVI_PROJECT_ID?.trim();
@@ -11,9 +12,22 @@ export default defineConfig(({command, mode, isPreview}) => {
     };
 
     return {
-        plugins: [react()],
+        plugins: [
+            react(),
+            {
+                name: 'rooted-tarieven',
+                configureServer(server) {
+                    server.middlewares.use(ratesPdf(noviEnabled ? noviProxy : null));
+                },
+            },
+        ],
         define: {__NOVI_ENABLED__: noviEnabled},
         server: {
+            // De eigen lijst vervangt de standaardlijst van Vite. Behoud die regels ook.
+            fs: {
+                deny: ['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml',
+                    '**/.git/**', '**/private/**'],
+            },
             proxy: noviEnabled ? {
                 '^/novi/api/users/[1-9][0-9]*/favorites$': {
                     ...noviProxy,
