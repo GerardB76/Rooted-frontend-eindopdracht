@@ -1,9 +1,10 @@
-import {useContext} from 'react';
+import {useContext, useState} from 'react';
 import {Link, Navigate, useLocation} from 'react-router-dom';
 import {AuthContext} from '../../context/AuthContext.jsx';
 import {books} from '../../data/books.js';
 import AccountForm from './AccountForm.jsx';
 import loginWithNovi from './loginWithNovi.js';
+import registerWithNovi from './registerWithNovi.js';
 import './Account.css';
 
 const emailField = {
@@ -18,6 +19,7 @@ const loginPage = {
     title: 'Fijn dat je er bent.',
     introduction: 'Log in op je persoonlijke omgeving.',
     formTitle: 'Inloggen',
+    loadingMessage: 'Bezig met inloggen…',
     formIntroduction: 'Vul je gegevens in en klik op Inloggen.',
     fields: [
         emailField,
@@ -34,13 +36,11 @@ const registerPage = {
     formTitle: 'Account aanmaken',
     formIntroduction: 'Maak een account aan om je eigen plek bij Rooted te gebruiken.',
     fields: [
-        {name: 'firstName', label: 'Voornaam', type: 'text', autoComplete: 'given-name', placeholder: 'Je voornaam'},
-        {name: 'lastName', label: 'Achternaam', type: 'text', autoComplete: 'family-name', placeholder: 'Je achternaam'},
         emailField,
         {name: 'password', label: 'Wachtwoord', type: 'password', autoComplete: 'new-password', placeholder: 'Kies een wachtwoord'},
         {name: 'passwordConfirmation', label: 'Herhaal wachtwoord', type: 'password', autoComplete: 'new-password', placeholder: 'Herhaal je wachtwoord'},
     ],
-    message: 'De invoer is gecontroleerd. Registreren is nog niet aangesloten.',
+    loadingMessage: 'Je account wordt aangemaakt…',
     nextQuestion: 'Heb je al een account?',
     nextLink: '/inloggen',
     nextLabel: 'Ga naar inloggen',
@@ -49,8 +49,9 @@ const registerPage = {
 function AccountPage({register = false}) {
     const {session, setSession} = useContext(AuthContext);
     const location = useLocation();
-    const returnBook = !register && books.find((book) => book.id === location.state?.bookId);
-    const returnRates = !register && location.state?.rates === true;
+    const [loginNeeded, setLoginNeeded] = useState(false);
+    const returnBook = books.find((book) => book.id === location.state?.bookId);
+    const returnRates = location.state?.rates === true;
     const page = register ? registerPage : loginPage;
 
     async function handleLogin(values, signal) {
@@ -59,10 +60,31 @@ function AccountPage({register = false}) {
         return result;
     }
 
-    if (!register && session) {
+    async function handleRegister(values, signal) {
+        const result = await registerWithNovi(values, signal);
+        if (!result.ok || signal.aborted) return result;
+
+        const login = await handleLogin(values, signal);
+        if (!login.ok && !signal.aborted) setLoginNeeded(true);
+        return login;
+    }
+
+    if (session) {
         if (returnRates) return <Navigate to="/tarieven" replace />;
         const destination = returnBook ? `/shop/${returnBook.id}` : '/mijn-account';
         return <Navigate to={destination} replace />;
+    }
+
+    if (register && loginNeeded) {
+        return <Navigate to="/inloggen" replace state={{...location.state, accountCreated: true}} />;
+    }
+
+    let introduction = page.formIntroduction;
+    if (returnBook) {
+        introduction = register ? 'Na registratie ga je terug naar dit boek.' : 'Log in om dit boek te bewaren';
+    }
+    if (returnRates) {
+        introduction = register ? 'Maak een account aan om de tarieven te bekijken.' : 'Log in om de tarieven te bekijken.';
     }
 
     return (
@@ -76,21 +98,26 @@ function AccountPage({register = false}) {
             <div className="content-container account-layout">
                 <section className="account-panel" aria-labelledby="account-form-title">
                     <h2 id="account-form-title">{page.formTitle}</h2>
-                    <p>{returnRates ? 'Log in om de tarieven te bekijken.' :
-                        returnBook ? 'Log in om dit boek te bewaren' : page.formIntroduction}</p>
+                    {!register && location.state?.accountCreated && (
+                        <p role="status">
+                            Je account is aangemaakt. Automatisch inloggen lukte niet. Log zelf in met je nieuwe gegevens.
+                        </p>
+                    )}
+                    <p>{introduction}</p>
                     <p id="account-preview" className="account-preview">
-                        {register ? 'Voorbeeldformulier. Gebruik oefengegevens.' : 'Gebruik een Rooted-oefenaccount.'}
+                        {register ? 'Gebruik alleen een fictief e-mailadres en een uniek oefenwachtwoord.'
+                            : 'Gebruik een Rooted-oefenaccount.'}
                     </p>
                     <AccountForm
                         key={page.formTitle}
                         fields={page.fields}
                         submitLabel={page.formTitle}
-                        message={page.message}
-                        onValidSubmit={register ? undefined : handleLogin}
+                        loadingMessage={page.loadingMessage}
+                        onValidSubmit={register ? handleRegister : handleLogin}
                     />
                     <div className="account-next">
                         <p>{page.nextQuestion}</p>
-                        <Link to={page.nextLink} state={location.state}>
+                        <Link to={page.nextLink} state={{bookId: returnBook?.id, rates: returnRates}}>
                             {page.nextLabel} <span aria-hidden="true">↗</span>
                         </Link>
                     </div>

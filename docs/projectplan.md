@@ -190,3 +190,11 @@ Doorlopend: kleine zinvolle commits, feature-PR's, technische keuzes en werkelij
 3. Koppel de citaten, het blogoverzicht en een afzonderlijk volledig artikel. Werk zoeken en filteren uit. Laat een rechtstreeks geopend boek alleen dat boek ophalen als de lijst nog ontbreekt. Hergebruik gegevens bij doorklikken.
 4. Met de bestaande boekenlijst geeft dit zes beoogde ophaalfuncties voor APP-09. Tel pas na aantoonbaar gebruik, met zichtbare laad- en foutmeldingen. Controleer ook lege antwoorden, directe links en mobiele weergave.
 5. Vraag parallel naar ondersteuning voor registratie en afdwingbare eigenaarstoegang. Echte favorieten blijven uit totdat dit voor favorieten klopt. Test daarna de eigen lijst, toevoegen en verwijderen met twee oefenaccounts. APP-03 en APP-04 afzonderlijk controleren.
+
+## Registratie — 21 december 2026
+
+De ontwikkelversie gebruikt POST /api/users onder Users en aansluitend POST /api/login. Bevestigd met een fictieve lezer.
+
+## Favorieten — 21 december 2026
+
+Gerard kiest voor optie B binnen de onderwijsomgeving. De website gebruikt het gebruikersnummer uit de inlog voor GET /api/users/{id}/favorites, POST /api/favorites voor toevoegen en DELETE /api/favorites/{id} voor verwijderen. Alle drie zijn live getest met fictieve accounts. De algemene lijst blijft een bekende beperking voor NFE-04. Neem deze beperking en de gewenste servercontrole op in de verantwoording. De [controle en de vraag aan NOVI](api-controles.md) blijven beschikbaar voor later.

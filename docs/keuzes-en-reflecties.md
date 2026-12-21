@@ -175,3 +175,23 @@ De gedeelde React Router-route geeft de artikellijst via Outlet door aan Home, B
 Een klein React-onderdeel herkent de gebruikte Markdown voor koppen, stappen, citaten, nadruk en interne boeklinks. Dit is een aanvulling op de lesstof, omdat de database gewone tekst teruggeeft. Het onderdeel maakt React-elementen en voert geen meegeleverde HTML uit. Het ondersteunt alleen de huidige opmaak. Een volledig Markdown-pakket zou meer soorten opmaak ondersteunen.
 
 Shop en Mijn account gebruiken dezelfde boekgegevens. Een directe boeklink vraagt het betreffende nummer op. Bij een al geladen volledige lijst is een extra verzoek overbodig. De tarievenpagina vraagt pas na inloggen de documentinformatie op. Een openbare bestandslink is niet toegevoegd omdat de toegang tot de pdf zelf nog geregeld moet worden.
+
+### Registreren via NOVI — 21 december 2026
+
+Het formulier controleert eerst het e-mailadres en de twee wachtwoorden. Met Axios gaan alleen het e-mailadres, één wachtwoord en de vaste lezersrol user naar POST /api/users. Bij een proef zonder die rol kreeg het account geen toegang tot de documentinformatie. De gebruiker kiest zelf geen rol. De server blijft verantwoordelijk voor toegangscontrole. Voornaam en achternaam zouden aparte profielopslag vragen en vervallen daarom in deze versie.
+
+De NOVI-oefening Banana Security Professional gebruikt een eigen lokale server met /register. Voor Rooted is de eigen Swagger leidend. De bestaande Vite-doorgifte voegt het project-ID toe. Een beheerdersaccount was niet nodig. Na een bevestigde registratie hergebruikt Rooted de normale inlogfunctie. Zo blijft de eerdere bestemming behouden en wordt de inlogstatus alleen na een geslaagde inlog gedeeld. Bij een mislukte vervolginlog kan de bezoeker zelf inloggen zonder nogmaals een registratie te versturen.
+
+Er is geen controle vooraf via een lijst met alle gebruikers. De website gaat af op het antwoord van NOVI. Een herhaling met dezelfde gegevens werd opnieuw geaccepteerd. Zie docs/api-controles.md voor de grenzen van deze controle.
+
+### Favorieten per lezer — 21 december 2026
+
+Een aanvraag met het eigen gebruikersnummer leverde het gewenste boek op. De algemene lijst bleef echter voor beide lezers toegankelijk met beide startboeken. Ook als Rooted alleen de eerste aanvraag gebruikt, blijft de toegang via de algemene lijst bestaan. Daarom blijft de tijdelijke opslag actief en is de leescontrole herhaalbaar gemaakt. Het nadeel is dat favorieten bij verversen verdwijnen. De API-koppeling voor persoonlijke opslag staat nog open.
+
+### Vervolgbesluit op 21 december 2026 — optie B
+
+Gerard kiest voor opslag bij NOVI met fictieve oefengegevens. Dit vervangt het eerdere besluit om de tijdelijke opslag te behouden. De keuze maakt het mogelijk een bewaard boek na opnieuw inloggen terug te vinden. NFE-04 blijft een beperking, omdat andere lezers via de algemene API de favorieten kunnen zien. Voor gebruik met echte gegevens moet de server toegang per eigenaar afdwingen.
+
+Het inlogantwoord geeft het gebruikersnummer in het middelste deel van het JWT, het inlogbewijs. Rooted leest het numerieke veld userId met de ingebouwde functie atob en JSON.parse. De les gebruikt hiervoor jwt-decode. Dit extra pakket was lokaal niet beschikbaar. De twee vervangingen in readUserId zetten de tekens van de URL-veilige schrijfwijze om voor atob. Dit uitlezen selecteert een lijst. NOVI moet het inlogbewijs en de rechten controleren.
+
+Een alternatief was na elke klik de lokale lijst direct te veranderen. Een eerder geopend tabblad kan dan met verouderde gegevens werken. Rooted vraagt eerst de eigen lijst op en schrijft alleen als de gewenste stand afwijkt. Na de wijziging controleert Rooted opnieuw de lijst. Dat kost extra verzoeken, maar levert het juiste favorietnummer op en voorkomt een onterechte bevestiging. Twee precies gelijktijdige aanvragen kunnen nog steeds dubbel opslaan zonder een unieke combinatie van gebruiker en boek bij de server.

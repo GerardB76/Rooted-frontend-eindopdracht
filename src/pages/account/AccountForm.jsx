@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import Button from '../../components/button/Button.jsx';
 
-function AccountForm({fields, submitLabel, message, onValidSubmit}) {
+function AccountForm({fields, submitLabel, loadingMessage, onValidSubmit}) {
     const [values, setValues] = useState({});
     const [errors, setErrors] = useState({});
     const [feedback, setFeedback] = useState('');
@@ -49,16 +49,10 @@ function AccountForm({fields, submitLabel, message, onValidSubmit}) {
             return;
         }
 
-        if (!onValidSubmit) {
-            setValues({});
-            setFeedback(message);
-            return;
-        }
-
         const controller = new AbortController();
         activeRequest.current = controller;
         setIsSubmitting(true);
-        setFeedback('Bezig met inloggen…');
+        setFeedback(loadingMessage);
 
         try {
             const result = await onValidSubmit(values, controller.signal);

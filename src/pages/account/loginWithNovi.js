@@ -1,5 +1,14 @@
 import axios from 'axios';
 
+// Lees alleen het nummer voor de persoonlijke lijst. NOVI controleert het inlogbewijs.
+function readUserId(token) {
+    const payload = token.split('.')[1];
+    const base64 = payload.replace(/-/g, '+').replace(/_/g, '/');
+    const {userId} = JSON.parse(atob(base64));
+    if (!Number.isSafeInteger(userId) || userId < 1) throw new Error('Ongeldig gebruikersnummer.');
+    return userId;
+}
+
 async function loginWithNovi({email, password}, signal) {
     if (!__NOVI_ENABLED__) {
         return {ok: false, message: 'Inloggen is in deze versie van Rooted niet beschikbaar.'};
@@ -11,7 +20,7 @@ async function loginWithNovi({email, password}, signal) {
         const accountEmail = data?.user?.email ?? data?.email;
 
         if (typeof token === 'string' && token.trim() && typeof accountEmail === 'string' && accountEmail.trim()) {
-            return {ok: true, session: {email: accountEmail, token}};
+            return {ok: true, session: {email: accountEmail, token, userId: readUserId(token)}};
         }
     } catch (error) {
         if (error.response?.status === 401) {

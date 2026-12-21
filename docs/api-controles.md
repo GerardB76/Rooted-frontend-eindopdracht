@@ -1,6 +1,6 @@
 # API-controles Rooted
 
-Bijgewerkt: 15 december 2026. De tabel beschrijft eerdere testresultaten en nog uit te voeren controles. Gerard voerde die aanvragen in Swagger uit en Codex beoordeelde de gedeelde antwoorden. De latere Shop- en inlogcontroles staan eronder. De API is een oefenomgeving met dagelijkse reset.
+Bijgewerkt: 21 december 2026. De tabel en onderstaande aantekeningen onderscheiden eerdere controles door Gerard in Swagger en latere tests vanuit de website. De API is een oefenomgeving met dagelijkse reset.
 
 **Inhoud ontvangen** betekent dat antwoordgegevens zijn gedeeld. Dat bewijst niet automatisch de HTTP-code of welke autorisatie is meegestuurd. **Geslaagd/gemeld** onderscheidt een ontvangen antwoord van alleen een gebruikersbevestiging. Er worden geen tokens of project-ID’s in dit document opgeslagen.
 
@@ -17,8 +17,8 @@ Bijgewerkt: 15 december 2026. De tabel beschrijft eerdere testresultaten en nog 
 | API-09 | Volledig blogartikel rechtstreeks ophalen | Gerard bevestigt uitgelogd code 200 met Het grotere geheel zien en artikeltekst bij content voor GET /api/blogs/{id}, id 1. | Geslaagd volgens gebruikersbevestiging. Eerdere Swagger-validatiefout kwam vóór de aanvraag; na id invullen en Execute gebruiken werkte de controle. |
 | API-10 | Onbekend boek ophalen | Gerard bevestigt uitgelogd 404 — Not Found voor GET /api/books/{id} met id 999. | Geslaagd volgens gebruikersbevestiging voor onbekend boek; onbekend blogartikel niet afzonderlijk getest. |
 | API-11 | Documentinformatie uitgelogd en ingelogd vergelijken | Gerard meldt uitgelogd 403 en bevestigt na inloggen als lezer 1 code 200 met Tarievenoverzicht (voorbeeld; bestand volgt). | Geslaagd volgens gebruikersbevestiging voor documentinformatie. Beveiliging/download van de feitelijke PDF nog niet getest; bestand ontbreekt. |
-| API-12 | Bezoekersregistratie en automatisch inloggen | Gerard meldt dat Authentication in zijn project-Swagger alleen /api/login toont; geen andere POST-regel zichtbaar. | Geen ondersteunde bezoekersregistratie bevestigd. Bij NOVI/docent navragen welke route/voorziening bedoeld is; niet concluderen dat registratie definitief onmogelijk is. Automatisch inloggen na registratie blijft afhankelijk hiervan. |
-| API-13 | Favorieten toevoegen/verwijderen met eigenaarscontrole | Nog niet uitgevoerd. | Eerst de ondersteunde eigenaarinstelling afstemmen; andere records niet wijzigen om alleen leesrechten te testen. |
+| API-12 | Bezoekersregistratie en automatisch inloggen | Onder Users staat POST /api/users. Onder Authentication staat POST /api/login. Getest vanuit Rooted op 21 december. | Geslaagd met een fictieve lezer. Herhaald verzoek met dezelfde gegevens leverde ook succes op. Zie onderaan. |
+| API-13 | Favorieten toevoegen/verwijderen met eigenaarscontrole | Op 21 december live getest met drie fictieve lezers. Zie optie B onderaan. | Bewaren en verwijderen van eigen favorieten geslaagd. Of de server wijzigingen bij een andere eigenaar weigert is niet getest. |
 
 ## Live Shop-controle op 1 december 2026
 
@@ -89,3 +89,48 @@ De directe pogingen voor blogs/1 en books/1 en de NOVI-gebruikersdocumentatie li
 ### Live routecontrole vanuit WebStorm op 15 december 2026
 
 Gerard deelde de uitvoer van `npm run check:routes`. Alle negen controles gaven OK. Voor blogs 1–4 kwamen nummer, titel, slug en volledige tekst overeen met het startbestand. Voor boeken 1–3 kwamen nummer, titel, prijs en uitgavejaar overeen. Zonder inlog weigerde NOVI toegang tot de documenten (401 of 403). Na inloggen met Lezer 1 bevatte de lijst het verwachte document met nummer 1, type pdf en de juiste titel. Het script test de API rechtstreeks. De browserweergave en het downloaden van een beveiligd bestand vallen buiten deze controle.
+
+### Live registratie vanuit Rooted op 21 december 2026
+
+- De eigen Swagger toont bij Users de route POST /api/users met verplichte email en password en optionele roles. Swagger noemt 201 bij succes, 400 bij invoerproblemen of een bestaand adres en mogelijke 401/403 met een verwijzing naar de beheerdersrol. De echte registratie lukte zonder beheerder via de normale projectkoppeling.
+- Bij een proef zonder expliciete rol ontbrak toegang tot de documenten. Rooted stuurt nu de vaste rol user mee. Na 201 met hetzelfde adres opende Mijn account via de aansluitende inlog. Na een eerdere mislukte inlogpoging met een testadres is dezelfde combinatie van bevestigd adres en wachtwoord opnieuw gecontroleerd. De afzonderlijke inlog gaf 200 met de rol user en het documentverzoek gaf 200.
+- Ook bij herhaling met hetzelfde adres en wachtwoord gaf NOVI een succesantwoord. Onbekend of de server daarbij een extra record maakt. Er is geen gebruikerslijst opgevraagd. De melding bij een geweigerd adres is lokaal getest met een nagebootst antwoord.
+- In de browser zijn ook lege velden, ongeldig e-mailadres, verschillende wachtwoorden, tarieven na inloggen en hartje → Registreren → Inloggen → Vonken van verlangen gecontroleerd. Geen echte persoonsgegevens gebruikt. De testaccounts zijn niet verwijderd. De aparte inlog na een mislukte automatische aanmelding is niet live uitgelokt.
+- In Swagger staat ook GET /api/users/favorites voor de ingelogde gebruiker. De controle daarvan volgt hieronder.
+- Gerard bevestigt op 21 december dat de registratie in Rooted bij hem is gelukt. Hij heeft de afzonderlijke teststappen niet apart beschreven.
+
+### Favorieten bij twee oefenlezers op 21 december 2026
+
+De twee fictieve lezers hebben allebei de rol user en elk één startboek. Voor iedere lezer controleert het script eerst of het aangemelde account en de rol kloppen. De persoonlijke route hoort volgens de project-Swagger de ingelogde gebruiker te herkennen. De variant met een nummer is getest met het eigen nummer uit het startbestand.
+
+| Leesverzoek | Lezer 1 | Lezer 2 |
+| --- | --- | --- |
+| GET /api/users/favorites | 400, Invalid user ID format. | 400, Invalid user ID format. |
+| GET /api/users/{eigen nummer}/favorites | 200, alleen De kracht van het Nu | 200, alleen Geweldloze communicatie |
+| GET /api/favorites | 200, beide startfavorieten | 200, beide startfavorieten |
+
+De algemene lijst geeft dus ook de favoriet van de andere lezer terug. De selectie per eigen nummer biedt op zichzelf geen afscherming. Er zijn geen gegevens van andere accounts op nummer opgevraagd in deze sessie. De eerdere detailcontrole staat bij API-04.
+
+In de eigen Swagger vraagt POST /api/favorites om userId en bookId. DELETE /api/favorites/{id} gebruikt het nummer van de favoriet. De [NOVI-uitleg over rollen](https://novi-backend-api-wgsgz.ondigitalocean.app/documentation/8-Rollen%20en%20permissies) beschrijft rechten per collectie en handeling. Hoe de server bij deze verzoeken de eigenaar controleert, blijft open. Er zijn geen favorieten toegevoegd of verwijderd. NFE-04 is voor lezen niet gehaald. API-13 blijft open.
+
+Herhaal met `npm run check:favorites` na een wijziging in de NOVI-instellingen. Het commando controleert drie leesroutes per lezer. Ook bij zes geslaagde uitkomsten blijven detailtoegang en schrijven afzonderlijke controles. De losse terminal kon de servernaam hier niet vinden. De live uitkomsten hierboven komen uit dezelfde controle via de lokale Vite-server van Rooted. De tijdelijke testpagina is verwijderd.
+
+**Vraag aan NOVI**
+
+> In mijn NOVI Dynamic API heeft favorites een veld userId van het type reference:users. GET /api/users/favorites geeft bij twee ingelogde lezers ‘Invalid user ID format.’ (400). Met het eigen nummer krijg ik het juiste boek, maar GET /api/favorites toont beide lezers alle favorieten. Welke instelling of route zorgt dat de server per ingelogde gebruiker het lezen, aanmaken en verwijderen beperkt tot eigen favorieten, ook via de algemene en de detailroute?
+
+### Optie B in de ontwikkelversie op 21 december 2026
+
+De eerdere leesproef is gevolgd door een koppeling op verzoek van Gerard. Het veld userId in het inlogbewijs kwam voor beide oefenlezers overeen met het eigen nummer in het startbestand. De website vraagt uitsluitend GET /api/users/{userId}/favorites op. Bij opslaan stuurt Rooted userId en bookId naar POST /api/favorites. Voor verwijderen gebruikt Rooted het nummer van de favoriet uit de actuele eigen lijst bij DELETE /api/favorites/{id}.
+
+| Live controle via de browser | Resultaat |
+| --- | --- |
+| Lezer 1 voegt Vonken van verlangen toe in de Shop | Het hartje vulde zich. Mijn account toonde het startboek en het toegevoegde boek. |
+| Verversen, wisselen naar Lezer 2 en terug naar Lezer 1 | Lezer 2 zag alleen Geweldloze communicatie. Lezer 1 zag na opnieuw inloggen beide boeken. |
+| Verwijderen op Mijn account als Lezer 1 | Na verversen en opnieuw inloggen stond alleen De kracht van het Nu in de lijst. |
+| Lezer 2 voegt Vonken van verlangen toe via het boekdetail, opent het vanuit Mijn account en klikt opnieuw op het hartje | Gevuld hartje bij terugkeer, daarna weer leeg. Bij opnieuw inloggen alleen het eigen startboek. |
+| Eerder geregistreerde lezer zonder favorieten, schermbreedte 390 pixels | Lege melding, toevoegen, nieuwe inlog, boek teruggevonden en via Mijn account verwijderd. Lege melding terug. Geen horizontale overloop gemeten op Shop en Mijn account. |
+
+Alleen de drie tijdens de test toegevoegde favorieten zijn verwijderd. Geen wijzigingen aan de startfavorieten. De algemene leesroute blijft te ruim toegankelijk. Geen test van het wijzigen van andermans records. De projectkeuze geldt voor fictieve gegevens. Een reset van NOVI kan wijzigingen wissen.
+
+Lokale controles met nagebootste antwoorden omvatten onder meer een onverwachte eigenaar, een afwijkend favorietnummer, annuleren, opnieuw bewaren en een ontbrekende bevestiging. De bouw en alle tien tests voor registratie en favorieten slaagden.

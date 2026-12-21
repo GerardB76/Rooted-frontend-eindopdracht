@@ -10,7 +10,7 @@ Rooted is een webapplicatie in ontwikkeling over systemisch werk. De homepage in
 
 ## Projectidee
 
-De vier uitgewerkte kernfunctionaliteiten zijn registratie/inloggen, blogs vinden en lezen, boeken bekijken en favoriete boeken beheren. Tarieven downloaden blijft een aanvullende functie. De basis gebruikt JavaScript, React en Vite met eigen CSS. React Router regelt Home, Blog en Shop, met een eigen webadres voor elk artikel en boek. De lokale ontwikkelversie vraagt boeken, artikelen, workshops, citaten en na inloggen tariefinformatie op en controleert inloggegevens bij NOVI via Axios. Na gewone inlog opent Mijn account en deelt React Context de inlogstatus met het hoofdmenu. Registreren gebruikt lokale invoercontrole.
+De vier kernfunctionaliteiten zijn registratie/inloggen, blogs vinden en lezen, boeken bekijken en favoriete boeken beheren. Tarieven downloaden blijft een aanvullende functie. De basis gebruikt JavaScript, React en Vite met eigen CSS. React Router regelt Home, Blog en Shop, met een eigen webadres voor elk artikel en boek. De lokale ontwikkelversie vraagt boeken, artikelen, workshops, citaten en na inloggen tariefinformatie op. Registratie, inloggen en favorieten verlopen via NOVI met Axios. Na gewone inlog opent Mijn account en deelt React Context de inlogstatus met het hoofdmenu.
 
 ## Wegwijzer
 
@@ -72,13 +72,27 @@ De definitieve installatiehandleiding krijgt later onder andere een screenshot, 
 - [Twee kopjes koffie, shche_ team](https://unsplash.com/photos/two-cups-of-coffee-on-a-table-Z5Xq4egaTGo), Unsplash.
 - [Telefoon en koffie op een houten tafel, Karolina Grabowska](https://www.pexels.com/photo/mobile-phone-apple-coffee-on-the-wooden-table-6455/), Pexels.
 
+### Een oefenaccount aanmaken
+
+1. Start met `npm run dev` en een ingesteld NOVI-project. Kies **Inloggen → Maak een account aan**.
+2. Gebruik een nieuw fictief adres op het domein `rooted.example`. Vul twee keer hetzelfde unieke oefenwachtwoord in. Gebruik geen persoonlijke gegevens. De oefenomgeving kan worden gereset.
+3. Kies **Account aanmaken**. Rooted vraagt NOVI een lezer aan te maken en logt daarna automatisch in. Je ziet Mijn account, het gekozen boek of de tarievenpagina, afhankelijk van je vertrekpunt.
+4. Kies **Uitloggen** en log met dezelfde gegevens weer in. Bij een onderbroken registratie probeer je eerst in te loggen. NOVI gaf bij een herhaald verzoek met dezelfde gegevens opnieuw een succesantwoord.
+
+De lokale tests met nagebootste registratieantwoorden draaien met `node --test tests/register.test.js`. Ze maken geen accounts aan.
+
 ### Favorieten uitproberen met oefengegevens
 
-Start met `npm run dev` en gebruik een NOVI-oefenaccount. Klik uitgelogd op een hartje, log in en klik op de boekpagina opnieuw om te bewaren. Controleer het gevulde hartje in de Shop. Open Mijn account en klik op de titel om het boek terug te zien. Verwijderen kan via het gevulde hartje en via Mijn account.
+**Gebruik alleen fictieve gegevens.** Rooted toont de boeken van de ingelogde lezer. Via de algemene NOVI-lijst kunnen andere ingelogde lezers ook jouw favorieten zien. De oefendatabase kan worden gereset.
 
-De favorieten gebruiken lokale Axios-oefenantwoorden. De lijst hoort bij het oefenaccount in dit tabblad. Uitloggen en opnieuw inloggen in hetzelfde tabblad behoudt de lijst. Vernieuwen of sluiten wist alle oefenlijsten. Gebruik uitsluitend fictieve gegevens. NOVI ontvangt geen favorietenverzoeken. Voor de echte koppeling staat de vereiste controle in docs/api-controles.md.
+1. Start met `npm run dev` en het ingestelde NOVI-project. Klik uitgelogd op het hartje bij een boek in de Shop.
+2. Log in met een oefenaccount. Je komt terug bij het boek. Klik op een leeg hartje en wacht op de bevestiging.
+3. Open **Mijn account**. Controleer de titel, vernieuw de pagina en log weer in met hetzelfde account. Het boek hoort nog in de lijst te staan.
+4. Open het boek via de titel en klik op het gevulde hartje, of kies **Verwijderen** in Mijn account. Controleer of het boek uit de lijst verdwijnt.
 
-De oefenopslag is afzonderlijk te testen met `node --test tests/favorites.test.js`.
+Test de favorieten zonder de database te wijzigen met `node --test tests/favorites.test.js`. Deze tests gebruiken nagebootste antwoorden.
+
+Met `npm run check:favorites` controleer je de leesrechten bij NOVI vanuit de projectmap. Gebruik de startconfiguratie met de twee fictieve lezers en hun startboeken. De controle logt beide lezers in en vergelijkt per lezer drie lijsten. Er worden geen favorieten gewijzigd. Bij een afwijking verschijnt ‘controleren’ en eindigt de opdracht met code 1. De website gebruikt de werkende route met het eigen gebruikersnummer. De controle onderzoekt ook de twee andere routes, die op 21 december 2026 afwijkende resultaten gaven. Zie [API-controles](docs/api-controles.md).
 
 ### Workshops controleren
 

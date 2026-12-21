@@ -1,6 +1,6 @@
 import {createContext, useContext, useEffect, useRef, useState} from 'react';
 import {AuthContext} from './AuthContext.jsx';
-import {getFavorites, addFavorite, removeFavorite} from '../data/favorites.js';
+import {getFavorites, setBookFavorite} from '../data/favorites.js';
 
 export const FavoritesContext = createContext(null);
 
@@ -37,27 +37,20 @@ export function FavoritesProvider({children}) {
 
     async function toggleFavorite(book) {
         if (!session || !favorites || busy) return;
-        const existing = favorites.find((item) => item.bookId === book.noviId);
+        const save = !favorites.some((item) => item.bookId === book.noviId);
         const controller = new AbortController();
         request.current = controller;
         setBusy(true);
-        setMessage(existing ? 'Bezig met verwijderen…' : 'Bezig met bewaren…');
+        setMessage(save ? 'Bezig met bewaren…' : 'Bezig met verwijderen…');
         try {
-            if (existing) {
-                await removeFavorite(session, existing.id, controller.signal);
-                if (controller.signal.aborted) return;
-                setFavorites(favorites.filter((item) => item.id !== existing.id));
-                setMessage(`${book.title} is verwijderd uit je favorieten.`);
-            } else {
-                const item = await addFavorite(session, book.noviId, controller.signal);
-                if (controller.signal.aborted) return;
-                setFavorites([...favorites, item]);
-                setMessage(`${book.title} is bewaard.`);
-            }
+            const updated = await setBookFavorite(session, book.noviId, save, controller.signal);
+            if (controller.signal.aborted) return;
+            setFavorites(updated);
+            setMessage(save ? `${book.title} is bewaard.` : `${book.title} is verwijderd uit je favorieten.`);
         } catch {
             if (controller.signal.aborted) return;
-            setMessage(existing ? 'Verwijderen is niet gelukt. Probeer het opnieuw.'
-                : 'Bewaren is niet gelukt. Probeer het opnieuw.');
+            setFavorites(null);
+            setMessage('De wijziging is niet bevestigd. Laad de lijst opnieuw om je favorieten te controleren.');
         } finally {
             if (!controller.signal.aborted) setBusy(false);
         }

@@ -85,11 +85,11 @@ Deze indeling concretiseert het bestaande voorstel uit het projectplan. Registre
 | Blogartikel | Volledige tekst en maximaal drie gerelateerde artikelen. | Openbaar. |
 | Shop | Eerst workshops/trainingen, daarna eigen boekselectie. | Bevestigd: informatie over boeken, workshops en trainingen is openbaar, zonder inloggen. |
 | Boekdetail | Titel, auteur, uitgavejaar, omslag, beschrijving, prijs en favorietenhartje. | Lezen openbaar; bewaren na inloggen. |
-| Registreren | Account aanmaken; ontwerp met voornaam, achternaam, e-mailadres en wachtwoord. | Openbaar; beschikbare velden nog bij NOVI controleren. |
+| Registreren | Account aanmaken met e-mailadres, wachtwoord en herhaling ter controle. | Openbaar in de ontwikkelversie. |
 | Inloggen | Inlogformulier, registratieverwijzing en eventuele uitleg over het vervolgdoel. | Openbaar. |
 | Mijn account | Favoriete boeken en toegang tot tarieven. | Voorstel: afgeschermde pagina, alleen ingelogd. |
 
-**Registratie — voorkeur bevestigd op 6 november:** na succesvolle registratie wordt de gebruiker bij voorkeur automatisch ingelogd, als de NOVI API dit ondersteunt. De oorspronkelijke aanleiding (boek of tarieven) blijft bewaard. Na bevestigde inlog gaat de gebruiker naar Mijn account bij gewone registratie, naar hetzelfde boek bij een boekaanleiding (zonder automatisch bewaren) of naar het tarievenbestand bij een tarievenaanleiding. Automatisch inloggen en de precieze ondersteuning door NOVI worden nog onderzocht. Als accountaanmaak wel lukt maar de aansluitende inlog mislukt, toont Rooted dat onderscheid en biedt het formulier om zelf in te loggen; de registratie wordt niet opnieuw uitgevoerd.
+**Registratie — bijgewerkt op 21 december:** na bevestigde registratie probeert Rooted de gebruiker automatisch in te loggen. Daarna opent Mijn account, hetzelfde boek zonder automatisch bewaren of de tarievenpagina, afhankelijk van de oorspronkelijke aanleiding. Als accountaanmaak wel lukt maar de aansluitende inlog mislukt, meldt Rooted dat op het inlogscherm. De bezoeker kan dan zelf inloggen. Er volgt geen tweede registratieverzoek. De naamvelden uit het eerdere schermontwerp vervallen omdat NOVI hiervoor aparte profielopslag zou vereisen.
 
 Gewoon inloggen vanuit het menu leidt naar Mijn account; inloggen vanuit een boek leidt naar hetzelfde boek en vanuit de tarievenknop naar het tarievenbestand. Het eenvoudige voorstel voor uitloggen blijft: persoonlijke toegang beëindigen en Home tonen. Geen profielbewerking of wachtwoordherstelfunctie toevoegen zonder nieuwe afbakening.
 
@@ -276,7 +276,7 @@ Herkomst: **A** = bestaande afspraak; **V** = aanvullende eenvoudige invulling i
 | NFE-01 | Schermgebruik | Als bezoeker kan ik de hoofdinhoud bij 390 en 1440 pixels schermbreedte lezen en bedienen zonder horizontaal scrollen; controle met beide schermbreedtes. | O/V |
 | NFE-02 | Toetsenbord | Als bezoeker kan ik menu, links, formulieren, filter, hartjes en carrousel met toetsenbord bedienen en zie ik welk onderdeel geselecteerd is; controle met Tab, Enter en toepasselijke bedieningstoetsen. | V |
 | NFE-03 | Begrijpelijkheid | Als gebruiker kan ik Nederlandse veldlabels, laadteksten en foutmeldingen lezen; fouten en favorietenstatus zijn ook herkenbaar aan tekst of vorm en niet alleen kleur. | V |
-| NFE-04 | Gegevensbescherming | Als gebruiker kan ik uitsluitend mijn eigen favorieten ophalen en wijzigen; controle met twee accounts, ook bij een directe API-poging met een andere eigenaar. Alleen filteren in het scherm volstaat niet. | A/V |
+| NFE-04 | Gegevensbescherming | Als gebruiker kan ik uitsluitend mijn eigen favorieten ophalen en wijzigen. | Beperking bij optie B, 21 december. In de interface werkt dit per lezer. De algemene NOVI-route toont ook andere favorieten. Volledige afscherming blijft een doorontwikkeling. |
 | NFE-05 | Bestandsbescherming | Als niet-ingelogde bezoeker kan ik een beschermd tarievenbestand niet via de rechtstreekse bestandsverwijzing ophalen; controle zonder geldige toegang naast de gewone inlogroute. Technische haalbaarheid is open. | A/V |
 | NFE-06 | Betrouwbaarheid | Als gebruiker kan ik vertrouwen op de getoonde opslagstatus: mislukte opslag/verwijdering geeft geen successtatus en mijn laatste bevestigde favorieten blijven na verversen overeenkomen met de API. | V |
 | NFE-07 | Invoer en verwerking | Als gebruiker kan ik bij ontbrekende/ongeldige formulierinvoer lezen wat ik moet aanpassen en leidt herhaald klikken tijdens verwerking niet tot meerdere gelijktijdige inzendingen van dezelfde actie. | V |

@@ -2850,3 +2850,91 @@ Kun je zelf alle resterende onderdelen van de website op de database aansluiten?
 ```
 
 Toepassing: artikelen, boekdetails en tariefinformatie aangesloten, controles toegevoegd en resterende afhankelijkheden vastgelegd.
+
+## 21 december 2026 - Resterend werk voor de eindopdracht
+
+Tool: Codex met lokale projectbestanden. Letterlijke gebruikersprompt:
+
+```text
+Ik wil door gaan met de laatste stappen van het project. Welke werkzaamheden moeten nog gebeuren?
+```
+
+Toepassing: projectstand naast de opdracht gelegd, lokale bouw en tests gecontroleerd en de resterende stappen geordend.
+
+## 21 december 2026 - Verplichte en aanvullende functies
+
+Tool: Codex met lokale projectbestanden. Letterlijke gebruikersprompt:
+
+```text
+okee, laten we kijken naar stap 1. zijn de vier onderdelen die je noemt verplicht of optioneel als je kijkt naar de opleidingseisen?
+```
+
+Toepassing: NOVI-eisen voor de vier kernfuncties vergeleken met de gekozen invulling van Rooted en de voorgestelde praktijktest.
+
+## 21 december 2026 - Project openen en registreren
+
+Tool: Codex met lokale projectbestanden, browser en NOVI Swagger. Letterlijke gebruikersprompts in volgorde:
+
+```text
+laten we registreren afmaken. Ik open het project in webstorm. Wat is ook alweer de webstorm projectmap?
+```
+
+```text
+ok, ik heb de website geopend
+```
+
+```text
+Ik kan inloggen in de NOVI-api. Kun jij me vertellen wat ik vervolgens moet doen?
+```
+
+Toepassing: projectlocatie en opstarten uitgelegd, NOVI-verzoeken gecontroleerd, registratie en automatische inlog gebouwd en getest. De controle voor Gerard verloopt via Rooted.
+
+## 21 december 2026 - Registratie bevestigd
+
+Tool: Codex. Letterlijke gebruikersreactie:
+
+```text
+ja gelukt!
+```
+
+Toepassing: Gerards bevestiging van de registratietest vastgelegd.
+
+## 21 december 2026 - Toegang tot eigen favorieten controleren
+
+Tool: Codex met lokale projectbestanden, browser en NOVI Swagger. Letterlijke gebruikersprompt:
+
+```text
+ok is goed
+```
+
+Toepassing: de drie leesroutes met de twee fictieve lezers vergeleken en de uitkomsten vastgelegd.
+
+## 21 december 2026 - Favorieten koppelen via optie B
+
+Tool: Codex met lokale projectbestanden, browser en NOVI Dynamic API. Letterlijke gebruikersprompt:
+
+```text
+Privacy is voor dit geval even niet zo belangrijk. Kies voor deze opdracht voor optie B: het koppelen van de favorieten met de huidige mogelijkheden
+```
+
+Toepassing: de tijdelijke favorieten vervangen door ophalen, bewaren en verwijderen bij NOVI. De werking met fictieve accounts getest en de beperking van de algemene leesroute vastgelegd.
+
+## 21 december 2026 - Git-commando’s voor de back-up
+
+Tool: Codex met lokale projectbestanden en Git. Letterlijke gebruikersprompt:
+
+```text
+ja, is goed. Kun je me de juiste git commando's geven voor de bach
+```
+
+Toepassing: huidige werklijn en wijzigingen gecontroleerd en commando’s voorbereid voor lokale commits en een back-up op GitHub.
+
+## 21 december 2026 - Kortere Git-opdracht
+
+Tool: Codex met lokale projectbestanden en Git. Letterlijke gebruikersprompt:
+
+```text
+kan het ook met een kortere command?
+```
+
+Toepassing: een enkele regel voor de back-up met alle wijzigingen in één commit voorgesteld.

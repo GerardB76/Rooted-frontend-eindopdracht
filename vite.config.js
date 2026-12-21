@@ -15,6 +15,21 @@ export default defineConfig(({command, mode, isPreview}) => {
         define: {__NOVI_ENABLED__: noviEnabled},
         server: {
             proxy: noviEnabled ? {
+                '^/novi/api/users/[1-9][0-9]*/favorites$': {
+                    ...noviProxy,
+                    rewrite: (path) => path.replace(/^\/novi/, ''),
+                    bypass(request) {
+                        if (request.method !== 'GET' || !request.headers.authorization) return false;
+                    },
+                },
+                '^/novi/api/favorites(/[1-9][0-9]*)?$': {
+                    ...noviProxy,
+                    rewrite: (path) => path.replace(/^\/novi/, ''),
+                    bypass(request) {
+                        const method = request.url === '/novi/api/favorites' ? 'POST' : 'DELETE';
+                        if (request.method !== method || !request.headers.authorization) return false;
+                    },
+                },
                 '^/novi/api/((books|blogs)(/[1-9][0-9]*)?|workshops|quotes|documents)$': {
                     ...noviProxy,
                     rewrite: (path) => path.replace(/^\/novi/, ''),
@@ -23,9 +38,9 @@ export default defineConfig(({command, mode, isPreview}) => {
                         if (request.url === '/novi/api/documents' && !request.headers.authorization) return false;
                     },
                 },
-                '^/novi/api/login$': {
+                '^/novi/api/(login|users)$': {
                     ...noviProxy,
-                    rewrite: () => '/api/login',
+                    rewrite: (path) => path.replace(/^\/novi/, ''),
                     bypass(request) {
                         if (request.method !== 'POST') return false;
                     },

@@ -7,6 +7,7 @@
     "dev": "vite",
     "check:novi": "node scripts/check-novi.js",
     "check:routes": "node scripts/check-routes.js",
+    "check:favorites": "node scripts/check-favorites.js",
     "build": "vite build",
     "preview": "vite preview"
   },

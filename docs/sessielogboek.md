@@ -1254,7 +1254,7 @@ Gerard vraagt de gebouwde voortgang naar GitHub te sturen. Geselecteerd voor het
 - Deze sessie leverde de Shop-koppeling met echte NOVI-boeken en de gewone inlogroute naar Mijn account met uitloggen op. De controles staan hierboven en in `docs/api-controles.md`. Bij het afsluiten zijn de logboekwijzigingen gecontroleerd. De code staat lokaal in de projectmap op `codex/react-basis`.
 - Hervatten met inloggen vanuit een boekdetail en terugkeer naar hetzelfde boek. Daarna verder met favorieten zodra de eigenaarstoegang bij NOVI is bevestigd. Registratie en de route en toegang voor het tarievenbestand staan nog open.
 
-## Sessie 019 - 15 december 2026 - lopend
+## Sessie 019 - 15 december 2026 - hervat in sessie 020
 
 - Doel en werk. Hartje gekoppeld aan Inloggen met de afgesproken uitleg en terugkeer naar hetzelfde boek. Bijgewerkt Git-tussenpunt 33165d3 gecontroleerd tegen de lokaal bekende stand van de werkbranch.
 - Gewijzigd. src/pages/shop/BookDetailPage.jsx, src/pages/account/AccountPage.jsx, WERKDOCUMENT.md, docs/keuzes-en-reflecties.md, docs/ai-logboek.md en docs/sessielogboek.md.
@@ -1385,3 +1385,50 @@ Gerard vraagt de gebouwde voortgang naar GitHub te sturen. Geselecteerd voor het
 - Open. Live detailroutes en documenttoegang bevestigen. Voor verdere aansluiting zijn een ondersteunde NOVI-registratieroute, eigenaarstoegang en een werkelijk beveiligd tarievenbestand nodig.
 
 - Live vervolgcontrole op 15 december. Gerard meldt negen geslaagde controles vanuit WebStorm voor de vier artikelen, drie boeken en documentinformatie zonder en met inlog. Uitkomst vastgelegd in WERKDOCUMENT.md en docs/api-controles.md. Volgende stap is de nieuwe routes in de browser met echte gegevens doorlopen. Registratie, persoonlijke favorietenopslag en het pdf-bestand blijven open.
+
+## Sessie 020 - 21 december 2026 - lopend
+
+- Doel en werk. Resterend werk bepalen op basis van de actuele React-code, ontwerpvoorstel, API-controles, README, lokale Git-geschiedenis en NOVI-eisen. Het ontwerp bevat vier kernfuncties en veertig concept-eisen. De mappen voor papieren schetsen en oplevering bevatten geen bestanden.
+- Gewijzigd. WERKDOCUMENT.md, docs/ai-logboek.md en docs/sessielogboek.md. Geen applicatiecode gewijzigd.
+- Besluiten en leeronderwerpen. Bestaande afbakening behouden. Onderscheid tussen tijdelijke en persoonlijke opslag, documentinformatie en een download, lokale versiegeschiedenis en samengevoegde wijzigingen op main.
+- Controles. Opdracht V3.6 p. 7–9, 11–12 en 15 naast de checklist gelegd. Bouw naar tmp/controle-bouw-20261221 en beide tests in tests/favorites.test.js geslaagd. Lokaal acht commits inclusief één samenvoeging, documentatie-PR #1. Op de React-werklijn staat cde88c7. Geen nieuwe live controle van NOVI, browser, Figma of GitHub.
+- Open. Registratie, afscherming per eigenaar, tarieven-pdf, Git-voortgang, eindcontrole, papieren schetsen, Figma, verantwoording met Gerards eigen reflecties, handleiding en inleverbestanden.
+- Volgende stap. Ondersteuning voor registratie en eigen favorieten bij NOVI verduidelijken. Intussen met echte gegevens via npm run dev de route Blog → artikel → boek en de terugkeer na inloggen via hartje en tarieven testen.
+
+### Verplichte en aanvullende functies
+
+- De opdracht (p. 5, 7, 9 en 14–15) vergeleken met de vier gebruikerswensen in het functioneel ontwerp. Voor de tabel mag één van beide accountstappen worden uitgewerkt. In de applicatie vormen registratie en inloggen samen één verplichte kernfunctie. Blogs, boeken en favorieten zijn de drie gekozen functies. De tarieven-pdf en Contact worden niet afzonderlijk door NOVI voorgeschreven.
+- De praktijktest is een manier om de werking te controleren. Er is geen afzonderlijk testverslag gevraagd. Alleen beide logboeken aangevuld, geen wijziging in de afbakening. De volgende stap blijft de browsercontrole met echte gegevens.
+
+### Registreren en automatisch inloggen via NOVI
+
+- Doel en werk. Project openen, eigen Swagger controleren, registratie en automatische inlog koppelen. Tijdelijke Swagger-verwijzing en controlepagina na gebruik verwijderd. Geen nieuwe backend en geen beheerder nodig.
+- Gewijzigd. vite.config.js, AccountPage.jsx, AccountForm.jsx, registerWithNovi.js, tests/register.test.js, README.md, WERKDOCUMENT.md, functioneel-ontwerp-voorstel.md, projectplan.md, api-controles.md, keuzes-en-reflecties.md, oefenopdrachten-index.md en beide logboeken.
+- Besluiten en onderwerpen. Invoercontrole, Axios POST, registratie en inlog als twee stappen, rol user, melding bij geweigerde invoer en terugkeer via React Router. Naamvelden vervallen omdat deze niet bij het gebruikersverzoek horen. React-lesstof over POST en Banana Security Professional SignUp.jsx (c6b0312) vergeleken met de eigen Swagger.
+- Controles. Lokale bouw en vijf Node-tests geslaagd. Browser met fictieve gegevens, registratie, automatische inlog, uitloggen, handmatig opnieuw inloggen, documentinformatie en terugkeer naar Vonken van verlangen gecontroleerd. De tests hebben oefenaccounts bij NOVI aangemaakt. Details, eerdere mislukte poging en afwijkend antwoord bij herhaling staan in api-controles.md.
+- Vervolgcontrole op 21 december. Gerard bevestigt dat de registratie in Rooted ook bij hem is gelukt. Dit is in beide logboeken en de API-controles vastgelegd. Geen websitecode gewijzigd.
+- Open en volgende stap. Onderzoeken of iedere lezer alleen eigen favorieten kan bekijken en beheren. De tijdelijke opslag blijft actief. NOVI accepteerde bij de eerdere test ook een herhaald registratieverzoek met dezelfde gegevens.
+
+### Persoonlijke favorieten controleren
+
+- Doel en werk. De drie gedocumenteerde leesroutes met twee fictieve lezers vergeleken. Officiële uitleg en de eigen Swagger voor lezen, bewaren en verwijderen bekeken.
+- Gewijzigd. scripts/check-favorites.js, package.json, README.md, WERKDOCUMENT.md, docs/api-controles.md, docs/projectplan.md, docs/keuzes-en-reflecties.md en beide logboeken. Tijdelijke Vite-controle verwijderd. De registratieaanpassing in vite.config.js is behouden.
+- Besluit en leeronderwerp. Selecteren op gebruikersnummer en toegang beperken zijn verschillende handelingen. De tijdelijke favorieten blijven actief. Geen online favorieten gewijzigd.
+- Controles. Bij beide lezers gaf de persoonlijke route 400, de eigen genummerde route 200 met één juist boek en de algemene route 200 met beide boeken. Live via de lokale ontwikkelserver. Vanuit de losse terminal gaf npm run check:favorites ENOTFOUND. De eindversie van het script met nagebootste antwoorden gecontroleerd op een gescheiden en een gedeelde lijst. Vijf Node-tests en de bouw geslaagd.
+- Open en volgende stap. De vraag uit docs/api-controles.md aan NOVI voorleggen. Daarna de instellingen controleren en de leesproef herhalen. Eigenaarscontrole bij toevoegen en verwijderen is nog niet aangetoond.
+
+### Favorieten aangesloten op NOVI via optie B
+
+- Doel en werk. Op verzoek van Gerard de hartjes in Shop en boekdetail en de lijst op Mijn account verbonden met de NOVI-oefendatabase. De tijdelijke controle van de inlogvelden is verwijderd.
+- Gewijzigd. vite.config.js, src/pages/account/loginWithNovi.js, src/data/favorites.js, src/context/FavoritesContext.jsx, src/components/FavoriteStatus.jsx, tests/favorites.test.js, README.md, WERKDOCUMENT.md, docs/api-controles.md, docs/functioneel-ontwerp-voorstel.md, docs/projectplan.md, docs/keuzes-en-reflecties.md en beide logboeken. src/data/exerciseAdapter.js verwijderd.
+- Besluit en onderwerpen. Optie B vervangt de eerdere afspraak over oefenopslag. React-lesstof over JWT en Axios geraadpleegd. Gebruikersnummer uitlezen met atob, actuele lijst per gebruiker, eigen favorietnummer bij verwijderen, bevestiging na opnieuw ophalen. De algemene NOVI-lijst blijft breder leesbaar. Gebruik alleen fictieve gegevens.
+- Controles. Live bewaren en verwijderen met drie fictieve lezers. Desktop, smal scherm, lege lijst, twee startboeken, wisselen van account, vernieuwen en opnieuw inloggen. De drie toegevoegde testfavorieten verwijderd, startfavorieten behouden. Bouw en tien Node-tests geslaagd. Geen poging gedaan om gegevens van een andere lezer te wijzigen.
+- Open en volgende stap. NFE-04 als beperking meenemen in de verantwoording. De volgende praktijktest is van Blog via artikel naar boek met echte NOVI-gegevens. Ook de afgeschermde tarieven-pdf staat nog open.
+
+### Git-back-up voorbereiden
+
+- Doel en werk. Op verzoek van Gerard commando’s voorbereid voor drie samenhangende commits op codex/react-basis en één push naar origin. Alleen beide logboeken aangevuld.
+- Controles en onderwerpen. Werklijn, gekoppelde GitHub-werklijn, gewijzigde en nieuwe bestanden en uitsluiting van .env.local lokaal gecontroleerd. Verschil tussen wijzigingen klaarzetten, lokaal vastleggen en naar GitHub sturen.
+- Volgende stap. Na de push controleren of de werkmap schoon is en de nieuwe commits op GitHub staan. Codex heeft geen bestanden klaargezet, geen commits gemaakt en niets gepubliceerd.
+
+- Vervolg op verzoek van Gerard. Korte variant voor Git Bash en PowerShell 7 toegelicht. Met && gaat de volgende opdracht alleen door als de vorige slaagt. Deze variant bundelt alle wijzigingen in één commit. Lokale Git-status, uitsluiting van .env.local en PowerShell-versie gecontroleerd. Alleen beide logboeken aangevuld. De back-up en controle blijven open.
