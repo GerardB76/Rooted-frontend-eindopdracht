@@ -35,3 +35,8 @@ dist/
 /api/*.local.json
 *.pem
 *.key
+
+# Interne werkdocumenten blijven op de eigen computer
+/AGENTS.md
+/WERKDOCUMENT.md
+/docs/
