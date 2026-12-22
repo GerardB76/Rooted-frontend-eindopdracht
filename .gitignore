@@ -15,6 +15,9 @@ dist/
 # Inleverpakketten apart van de openbare broncode bewaren
 /oplevering/
 
+# De docent ontvangt de tarieven-pdf apart bij de lokale installatie.
+/private/
+
 # Tijdelijke werkbestanden
 /tmp/
 ~$*
@@ -25,8 +28,8 @@ dist/
 .agents/
 /Eindopdracht Codex/
 
-# Oude plek voor oorspronkelijke opdrachtbestanden
-/ontwerp/Opdracht/
+# Ontwerpbestanden lokaal bewaren
+/ontwerp/
 
 # Persoonlijke lokale API-configuratie en sleutelbestanden
 /api/*.local.json

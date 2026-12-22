@@ -165,3 +165,40 @@ Nog geen koppeling getest, account aangemaakt of API-keuze gewijzigd. Registrati
 - Hoe worden de zes vereiste functies voor het ophalen van data zinvol over de applicatie verdeeld?
 
 Zie [projecteisen.md](projecteisen.md) voor de volledige checklist en [keuzes-en-reflecties.md](keuzes-en-reflecties.md) voor het vastleggen van technische besluiten.
+
+## Bouwvolgorde uitgewerkt — 23 november 2026
+
+Dit is de voorgenomen werkvolgorde, geen bewijs dat onderdelen al gebouwd zijn. Bestaande ontwerpen en inhoudelijke afspraken blijven leidend. We werken per klein onderdeel: doel uitleggen, bouwen, code bespreken en zichtbaar controleren. Responsief gedrag en foutafhandeling lopen mee; aan het einde volgt een gezamenlijke controle.
+
+1. React-basis: bestaande bestanden behouden, passende Vite/React-versies controleren, JavaScript-project klaarzetten, minimale dependencies toevoegen, starten vanuit WebStorm, App.jsx/main.jsx/CSS/package.json uitleggen. Nog geen API-koppeling.
+2. Basisvormgeving en homepage: ontwerp/guideline lezen, kleuren/letters/breedtes instellen, semantische structuur met header/main/footer, logo en menu, introductiebeeld/tekst, overige secties stuk voor stuk. Eerst herkenbaar vaste voorbeeldinhoud; expliciet onderscheiden van echte API-data. Eigen globale en lokale CSS met Flexbox. Desktop en smalle weergave per onderdeel controleren.
+3. Homepagebediening: bestaande afspraken voor FAQ, quotes, dienstensectie en contact toepassen; knoppen en links een duidelijke bestemming geven. Geen ongevraagde nieuwe pagina's of winkel-/betaalfuncties.
+4. Routes en overige pagina's: React Router, gedeelde navigatie, blogoverzicht/detail, Shop/boekdetail, inloggen/registreren en Mijn account. Dynamische routes voor artikel- en boek-id, onbekende URL opvangen. Account/registratie voorlopig niet als werkend presenteren zolang API/authenticatie ontbreekt.
+5. API aansluiten: Axios installeren en uitleggen; configuratie en actuele NOVI-contracten controleren, eerst één openbare ophaalactie, daarna overzicht/detail blogs en boeken, quotes en waar nodig workshops. State, useEffect, laad-/fout-/lege toestanden en annuleren waar nodig. Afgesproken zoek-, filter-, gerelateerde-artikelen- en meer-resultatenwerking. Zes betekenisvolle ophaalfuncties bewaken: blogs, blogdetail, boeken, boekdetail, eigen favorieten en quotes. Geen kunstmatige requests voor aantallen.
+6. Authenticatie: loginformulier/validatie, NOVI-login, React Context, inlogstatus/herstel, uitloggen, private routes en terugkeer naar oorspronkelijke bestemming. Registratie pas implementeren na duidelijkheid over de ondersteunde NOVI-aanpak; geen werkende registratie aannemen.
+7. Eigen favorieten: boek bewaren/verwijderen, hartjestatus, accountlijst en lege toestand, opslagfouten en herhaald klikken afhandelen, na verversen controleren en met twee accounts eigenaarcontrole verifiëren. Open NOVI-vraag moet opgelost zijn; schermfiltering is geen API-beveiliging.
+8. Tarieven: afgesproken inlog-/terugkeerroute en documenttoegang bouwen zodra echte bestandsbescherming duidelijk is. Ook rechtstreekse toegang zonder login controleren. Geen verborgen openbare PDF als beveiligd bestempelen.
+9. Gezamenlijke eindcontrole: routes/links/formulieren, mobiel/desktop, toetsenbord/focus/labels/alt-teksten, fout-/laad-/lege toestanden, twee gebruikers, privétoegang, vernieuwen en rechtstreeks openen. Build uitvoeren en problemen herstellen. Opleidingseisen vergelijken met werkelijk bewijs, waaronder zes herbruikbare componenten met props/callbacks en zes ophaalfuncties.
+10. Oplevering: README installatie vanaf een schone kopie controleren, definitieve inhoud/beeldbronnen, functioneel ontwerp met ontvangen schetsen en definitieve screenshots, minimaal vijf onderbouwde technische keuzes en vijf functionele limitaties/doorontwikkelingen, Gerards eigen reflecties, APA en letterlijke AI-bijlage. PDF-documenten apart, broncode/JSON als ZIP zonder node_modules/.idea en docentconfiguratie apart van openbare GitHub.
+
+Doorlopend: kleine zinvolle commits, feature-PR's, technische keuzes en werkelijke controles vastleggen, prompts/sessie bijhouden. Minimaal twintig commits en vijf samengevoegde feature-PR's bewaken zonder kunstmatige geschiedenis. Routineadministratie door Codex; uitleg richten op programmeerbegrip. Open NOVI-vragen houden afhankelijke functies tegen, niet de openbare homepage. Geen kalenderplanning zonder afgesproken beschikbare tijd/deadline.
+
+## Voorstel voor volgorde API-koppelingen - 15 december 2026
+
+1. Controleer in de actuele projectdocumentatie de adressen voor workshops en citaten. De eerdere begeleide controles en de collectienamen wijzen op /api/workshops en /api/quotes. De toevoeging -controle in de oude notities duidt op de test. Begin met de drie workshops in de Shop. Vergelijk titels en omschrijvingen, behoud de lokale foto's en het onderscheid tussen workshop en training.
+2. Bereid de negen gekozen citaten en vier bestaande artikelen voor in de lokale configuratie. Behoud auteurs, tekstindeling, afbeeldingen en links. Controleer veldlengtes en voorbeeldinhoud vóór wijzigingen bij NOVI. Geen projectreset nodig voor de inventarisatie.
+3. Koppel de citaten, het blogoverzicht en een afzonderlijk volledig artikel. Werk zoeken en filteren uit. Laat een rechtstreeks geopend boek alleen dat boek ophalen als de lijst nog ontbreekt. Hergebruik gegevens bij doorklikken.
+4. Met de bestaande boekenlijst geeft dit zes beoogde ophaalfuncties voor APP-09. Tel pas na aantoonbaar gebruik, met zichtbare laad- en foutmeldingen. Controleer ook lege antwoorden, directe links en mobiele weergave.
+5. Vraag parallel naar ondersteuning voor registratie en afdwingbare eigenaarstoegang. Echte favorieten blijven uit totdat dit voor favorieten klopt. Test daarna de eigen lijst, toevoegen en verwijderen met twee oefenaccounts. APP-03 en APP-04 afzonderlijk controleren.
+
+## Registratie — 21 december 2026
+
+De ontwikkelversie gebruikt POST /api/users onder Users en aansluitend POST /api/login. Bevestigd met een fictieve lezer.
+
+## Favorieten — 21 december 2026
+
+Gerard kiest voor optie B binnen de onderwijsomgeving. De website gebruikt het gebruikersnummer uit de inlog voor GET /api/users/{id}/favorites, POST /api/favorites voor toevoegen en DELETE /api/favorites/{id} voor verwijderen. Alle drie zijn live getest met fictieve accounts. De algemene lijst blijft een bekende beperking voor NFE-04. Neem deze beperking en de gewenste servercontrole op in de verantwoording. De [controle en de vraag aan NOVI](api-controles.md) blijven beschikbaar voor later.
+
+## Tarieven - 21 december 2026
+
+De aanvullende download draait tijdens `npm run dev`. De lokale server vraagt bij NOVI toegang tot de documentenlijst en levert de apart bewaarde voorbeeld-pdf. Bij oplevering de servercode, handleiding, het NOVI-startbestand en de lokale pdf meenemen. Het leesvenster nog handmatig controleren.
