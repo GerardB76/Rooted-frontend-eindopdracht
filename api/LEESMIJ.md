@@ -2,7 +2,17 @@
 
 [Terug naar de installatiehandleiding](../README.md#de-applicatie-draaien)
 
-Het bestand [rooted-startconfig.json](rooted-startconfig.json) beschrijft de collecties en toegangsrechten (`collections`), de oefenaccounts (`users`) en de begininhoud (`data`). Het project-ID hoort in `.env.local` in de hoofdmap.
+Het bestand [rooted-startconfig.json](rooted-startconfig.json) beschrijft de collecties en toegangsrechten (`collections`), de oefenaccounts (`users`) en de begininhoud (`data`). De docent ontvangt het project-ID in `.env` naast `package.json`. Tijdens het ontwikkelen kun je ook `.env.local` gebruiken. Gebruik één van beide bestanden.
+
+## Extra controles
+
+Voer deze commando's na installatie uit in de map met `package.json`. Ze wijzigen geen gegevens.
+
+| Commando | Wat controleer je? |
+| --- | --- |
+| `npm run check:novi` | Komen de artikelen, boeken, citaten en workshops overeen met het startbestand? |
+| `npm run check:routes` | Kun je de artikelen en boeken ophalen en is de documentinformatie alleen na inloggen beschikbaar? |
+| `npm run check:favorites` | Welke favorieten kunnen beide oefenlezers zien? Zie de [bekende beperking](#favorieten). |
 
 ## Startgegevens laden
 

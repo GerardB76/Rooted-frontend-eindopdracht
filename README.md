@@ -43,7 +43,7 @@ Je hebt [Node.js 24](https://nodejs.org/) met npm 11, een internetverbinding en 
 
 ### 1. Open de projectmap
 
-Pak het ZIP-bestand uit. Open een terminal in de map met `package.json`. In de terminal voer je de onderstaande commando's uit.
+Pak het ZIP-bestand uit. Je kunt de broncode ook downloaden van [GitHub](https://github.com/GerardB76/Rooted-frontend-eindopdracht). Open een terminal in de map met `package.json`. In de terminal voer je de onderstaande commando's uit.
 
 ### 2. Installeer de pakketten
 
@@ -53,9 +53,12 @@ npm install
 
 ### 3. Controleer de bestanden
 
-Plaats het meegeleverde bestand `.env.local` naast `package.json`. Het bevat het project-ID voor de NOVI Dynamic API. Je hoeft zelf geen sleutel aan te vragen.
+Voor de volledige applicatie heb je twee bestanden nodig die apart bij de opdracht worden geleverd. Ze staan niet op GitHub.
 
-Controleer of `rooted-tarieven.pdf` in de map `private` staat. Deze map staat naast `src`.
+- Plaats `.env` in dezelfde map als `package.json`. In dit bestand staat de sleutel voor de NOVI Dynamic API bij `NOVI_PROJECT_ID`. Je hoeft zelf geen sleutel aan te vragen.
+- Plaats `rooted-tarieven.pdf` in de map `private`. Maak deze map zo nodig aan naast `src`.
+
+Het bestand [rooted-startconfig.json](api/rooted-startconfig.json) bevat de oefengegevens en testgebruikers. Je hoeft het alleen te uploaden als het NOVI-project leeg is. Volg dan de [instructies voor het laden van de startgegevens](api/LEESMIJ.md#startgegevens-laden). Opnieuw laden kan bestaande gegevens overschrijven.
 
 ### 4. Start de website
 
@@ -76,11 +79,18 @@ Open in je browser het adres dat de terminal toont, meestal [http://localhost:51
 
 Gebruik `npm run dev` om alle functies te testen. De voorbeeldweergave via `preview` heeft geen verbinding met NOVI en kan de tarieven-pdf niet openen.
 
-De [API-handleiding](api/LEESMIJ.md) beschrijft de extra commando's voor het controleren van de oefengegevens en toegangsrechten.
+De [API-handleiding](api/LEESMIJ.md#extra-controles) beschrijft de extra commando's voor het controleren van de oefengegevens en toegangsrechten.
 
 ## Testgebruikers
 
-Kies **Inloggen** en gebruik een van de twee lezers uit de [tabel met oefenaccounts](api/LEESMIJ.md#oefenaccounts).
+Kies **Inloggen** en gebruik een van de twee oefenaccounts.
+
+| Gebruiker | E-mailadres | Wachtwoord |
+| --- | --- | --- |
+| Lezer 1 | `lezer1@rooted.example` | `RootedOefenLezer1!` |
+| Lezer 2 | `lezer2@rooted.example` | `RootedOefenLezer2!` |
+
+Na het inloggen opent **Mijn account**. Beide lezers kunnen via het hartje in de Shop boeken bewaren en via **Bekijk tarieven** op de homepage de pdf openen. Na het vernieuwen van de pagina moet je opnieuw inloggen.
 
 Gebruik alleen fictieve gegevens. Via de algemene favorietenlijst van de NOVI-oefenomgeving kunnen ingelogde lezers ook de favorieten van andere lezers zien.
 
