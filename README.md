@@ -3,10 +3,11 @@
 ## Inhoudsopgave
 
 1. [Inleiding](#inleiding)
-2. [Benodigdheden](#benodigdheden)
-3. [De applicatie draaien](#de-applicatie-draaien)
-4. [Overige commando's](#overige-commandos)
-5. [Testgebruikers](#testgebruikers)
+2. [Screenshot](#screenshot)
+3. [Benodigdheden](#benodigdheden)
+4. [De applicatie draaien](#de-applicatie-draaien)
+5. [Overige commando's](#overige-commandos)
+6. [Testgebruikers](#testgebruikers)
 
 ## Inleiding
 
@@ -19,6 +20,10 @@ Met Rooted kun je:
 - Een account aanmaken, inloggen en uitloggen.
 - Na het inloggen boeken bewaren als favoriet en weer verwijderen.
 - Na het inloggen het tarievenoverzicht bekijken en downloaden als pdf.
+
+## Screenshot
+
+![Homepage van Rooted met de hoofdnavigatie, de introductie over systemisch werk en drie artikelen](screenshots/rooted-homepage.jpg)
 
 ## Benodigdheden
 
